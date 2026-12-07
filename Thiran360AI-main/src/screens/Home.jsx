@@ -1079,10 +1079,12 @@ export default function App() {
           .hero-mobile h1 { font-size: clamp(2rem, 10.5vw, 3rem) !important; line-height: 1.08 !important; }
           .hero-mobile p { font-size: 0.96rem !important; }
           .hero-impact-metrics,
-          .scope-estimator-options,
+          .scope-estimator-options {
+            grid-template-columns: 1fr 1fr !important;
+          }
           .scope-estimator-results,
           .deliverable-grid {
-            grid-template-columns: 1fr 1fr !important;
+            grid-template-columns: 1fr !important;
           }
           .mobile-nav-inner { padding: 12px 16px !important; }
           .mobile-nav-inner > div:nth-child(1) div:nth-child(2) div:nth-child(2) {

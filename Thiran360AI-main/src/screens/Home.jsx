@@ -1,26 +1,5 @@
-import React, { useState, useEffect } from 'react';
-
-// Smooth animated numerical counter
-const Counter = ({ end, duration = 1400 }) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const increment = end / (duration / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [end, duration]);
-
-  return <span>{count}</span>;
-};
+import React, { useState } from 'react';
+import Hero from './Hero';
 
 // 4 Rich Dark-Blue Layout Modes
 const DARK_BLUE_MODES = {
@@ -111,8 +90,7 @@ export default function App() {
   const [workspaceTab, setWorkspaceTab] = useState('services');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Interactive Project Scope Estimator state
-  const [estimatorType, setEstimatorType] = useState('Web App');
+  // Project scopes used by the quote modal
   const scopePresets = {
     'Web App': {
       timeline: '4 – 6 Weeks',
@@ -383,8 +361,6 @@ export default function App() {
     productFilter === 'All'
       ? products
       : products.filter((p) => p.category === productFilter);
-
-  const currentScope = scopePresets[estimatorType];
 
   // Reusable Sections
   const renderServicesSection = () => (
@@ -1313,206 +1289,7 @@ export default function App() {
         )}
       </nav>
 
-      {/* =====================================================================
-          HERO SECTION + INTERACTIVE PROJECT SCOPE ESTIMATOR
-         ===================================================================== */}
-      <header id="home" className="hero-mobile" style={{ background: c.heroBg, padding: '68px 24px 72px', borderBottom: `1px solid ${c.border}` }}>
-        <div style={{ maxWidth: '1220px', margin: '0 auto' }}>
-          <div className="resp-2col" style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.95fr', gap: '38px', alignItems: 'center' }}>
-            <div>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: c.pillBg,
-                  color: c.accent,
-                  border: `1px solid ${c.border}`,
-                  padding: '7px 16px',
-                  borderRadius: '999px',
-                  fontSize: '0.8rem',
-                  fontWeight: 700
-                }}
-              >
-                ✦ AI-Powered Software Powerhouse
-              </span>
-
-              <h1 style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.65rem)', fontWeight: 800, lineHeight: 1.12, margin: '20px 0', letterSpacing: '-1px' }}>
-                Transform Ideas Into{' '}
-                <span style={{ background: 'linear-gradient(135deg, #38BDF8, #60A5FA, #2563EB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                  Digital Reality
-                </span>
-              </h1>
-
-              <p style={{ color: c.muted, fontSize: '1.08rem', lineHeight: 1.72, marginBottom: '28px', maxWidth: '560px' }}>
-                Enterprise web applications, cross-platform mobile apps, IoT ecosystems, and custom AI automation engineered for modern businesses.
-              </p>
-
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '34px' }}>
-                <button
-                  onClick={() => navigateTo('products', 'products')}
-                  style={{
-                    background: c.primaryGrad,
-                    color: '#FFFFFF',
-                    border: 'none',
-                    padding: '14px 28px',
-                    borderRadius: '14px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    boxShadow: '0 10px 26px rgba(37, 99, 235, 0.38)'
-                  }}
-                >
-                  Explore Products →
-                </button>
-                <button
-                  onClick={() => setQuoteModalOpen(true)}
-                  style={{
-                    background: c.surface,
-                    color: c.text,
-                    border: `1.5px solid ${c.border}`,
-                    padding: '14px 28px',
-                    borderRadius: '14px',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  Estimate Your Project
-                </button>
-              </div>
-
-              {/* Compact Impact Metrics */}
-              <div className="hero-impact-metrics" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
-                {[
-                  { num: 60, suffix: '+', label: 'Projects' },
-                  { num: 40, suffix: '+', label: 'Partners' },
-                  { num: 48, suffix: '+', label: 'Engineers' },
-                  { num: 5, suffix: '+ Yrs', label: 'Experience' }
-                ].map((st, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      background: c.surface,
-                      border: `1px solid ${c.border}`,
-                      borderRadius: '14px',
-                      padding: '12px 10px',
-                      textAlign: 'center'
-                    }}
-                  >
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: c.accent }}>
-                      <Counter end={st.num} />{st.suffix}
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: c.muted, fontWeight: 600, marginTop: '2px' }}>
-                      {st.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Interactive Project Scope Estimator Card */}
-            <div style={{ ...cardStyle, padding: '28px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                <span style={{ fontWeight: 800, fontSize: '1.08rem' }}>Interactive Scope Estimator</span>
-                <span style={{ background: c.pillBg, color: c.accent, padding: '4px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700 }}>
-                  Live Calculator
-                </span>
-              </div>
-
-              <p style={{ color: c.muted, fontSize: '0.88rem', marginBottom: '14px' }}>
-                Choose your solution type to preview estimated timeline, budget, and stack:
-              </p>
-
-              <div className="scope-estimator-options" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '18px' }}>
-                {Object.keys(scopePresets).map((type) => {
-                  const active = estimatorType === type;
-                  return (
-                    <button
-                      key={type}
-                      onClick={() => setEstimatorType(type)}
-                      style={{
-                        padding: '10px 12px',
-                        borderRadius: '12px',
-                        border: `1.5px solid ${active ? c.accent : c.border}`,
-                        background: active ? c.primaryGrad : c.surfaceAlt,
-                        color: '#FFFFFF',
-                        fontWeight: 700,
-                        fontSize: '0.86rem',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {type}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="scope-estimator-results" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
-                <div style={{ background: c.surfaceAlt, border: `1px solid ${c.border}`, borderRadius: '14px', padding: '14px' }}>
-                  <div style={{ fontSize: '0.74rem', color: c.muted, fontWeight: 700, textTransform: 'uppercase' }}>
-                    Est. Timeline
-                  </div>
-                  <div style={{ fontSize: '1.12rem', fontWeight: 800, color: c.accent, marginTop: '4px' }}>
-                    {currentScope.timeline}
-                  </div>
-                </div>
-                <div style={{ background: c.surfaceAlt, border: `1px solid ${c.border}`, borderRadius: '14px', padding: '14px' }}>
-                  <div style={{ fontSize: '0.74rem', color: c.muted, fontWeight: 700, textTransform: 'uppercase' }}>
-                    Est. Investment
-                  </div>
-                  <div style={{ fontSize: '1.12rem', fontWeight: 800, color: '#F8FAFC', marginTop: '4px' }}>
-                    {currentScope.budget}
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ background: c.surfaceAlt, border: `1px solid ${c.border}`, borderRadius: '14px', padding: '14px', marginBottom: '16px' }}>
-                <div style={{ fontSize: '0.74rem', color: c.muted, fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px' }}>
-                  Dedicated Squad
-                </div>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, marginBottom: '10px' }}>
-                  {currentScope.team}
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {currentScope.stack.map((stItem, idx) => (
-                    <span
-                      key={idx}
-                      style={{
-                        background: c.pillBg,
-                        color: c.accent,
-                        padding: '4px 10px',
-                        borderRadius: '8px',
-                        fontSize: '0.76rem',
-                        fontWeight: 700
-                      }}
-                    >
-                      {stItem}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                onClick={() => {
-                  setQuoteForm((prev) => ({ ...prev, scope: estimatorType }));
-                  setQuoteModalOpen(true);
-                }}
-                style={{
-                  width: '100%',
-                  background: c.primaryGrad,
-                  color: '#FFFFFF',
-                  border: 'none',
-                  padding: '12px',
-                  borderRadius: '12px',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Lock This {estimatorType} Estimate →
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Hero onStart={() => setQuoteModalOpen(true)} />
 
       {/* =====================================================================
           BODY CONTENT — TABBED WORKSPACE OR FULL DARK-BLUE SCROLL

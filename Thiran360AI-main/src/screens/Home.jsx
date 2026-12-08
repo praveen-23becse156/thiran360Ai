@@ -1151,7 +1151,10 @@ export default function App() {
 
       <Navbar onNavigate={navigateTo} />
 
-      <Hero onStart={() => setQuoteModalOpen(true)} />
+      <Hero
+        onStart={() => setQuoteModalOpen(true)}
+        onLearnMore={() => navigateTo('about', 'about')}
+      />
 
       {/* =====================================================================
           BODY CONTENT — TABBED WORKSPACE OR FULL DARK-BLUE SCROLL

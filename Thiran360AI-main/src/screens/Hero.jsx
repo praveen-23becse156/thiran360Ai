@@ -1,36 +1,35 @@
 import React from 'react';
 import './Hero.css';
 
-const LOGO_SRC = '/hero-image.jpeg';
-
 export default function Hero({
   onStart = () => {},
   onLearnMore = () => {},
-  image = LOGO_SRC
+  image = '/hero-image.jpeg'
 }) {
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-content">
-        <span className="hero-badge">360° AI &amp; Digital Engineering</span>
-        <h1 className="hero-title">Transform Ideas Into Reality</h1>
-        <p className="hero-desc">
-          We build advanced AI solutions and digital engineering platforms that accelerate innovation.
+    <section id="home" className="t360-hero">
+      <div className="t360-hero__text">
+        <span className="t360-hero__badge">360° AI &amp; DIGITAL ENGINEERING</span>
+        <h1>Transform Ideas Into Reality</h1>
+        <p>
+          We build advanced AI solutions and digital engineering platforms that
+          accelerate innovation.
         </p>
-        <div className="hero-actions">
-          <button type="button" className="btn-primary" onClick={onStart}>
+        <div className="t360-hero__actions">
+          <button type="button" className="t360-hero__btn" onClick={onStart}>
             Get Started
           </button>
-          <button type="button" className="btn-secondary" onClick={onLearnMore}>
+          <button
+            type="button"
+            className="t360-hero__btn t360-hero__btn--ghost"
+            onClick={onLearnMore}
+          >
             Learn More
           </button>
         </div>
       </div>
-      <div className="hero-visual">
-        {image && (
-          <div className="hero-image-card">
-            <img src={image} alt="Thiran360 AI digital engineering" />
-          </div>
-        )}
+      <div className="t360-hero__card">
+        {image && <img src={image} alt="AI and digital engineering" />}
       </div>
     </section>
   );

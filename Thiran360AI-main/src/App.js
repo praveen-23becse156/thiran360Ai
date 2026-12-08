@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import Hero from './Hero';
+import Hero from './screens/Hero';
+import Navbar from './screens/Navbar';
 
 // 4 Rich Dark-Blue Layout Modes
 const DARK_BLUE_MODES = {
@@ -87,21 +88,11 @@ const DARK_BLUE_MODES = {
 
 // Navbar config
 const LOGO_SRC = '/Thiran360.png'; // <- your gradient THIRAN360AI logo in /public (change the file name if different)
-const NAV_LINKS = [
-  { id: 'home', label: 'Home', section: 'home', tab: 'services' },
-  { id: 'services', label: 'Services', section: 'services', tab: 'services' },
-  { id: 'products', label: 'Products', section: 'products', tab: 'products' },
-  { id: 'about', label: 'About', section: 'about', tab: 'about' },
-  { id: 'careers', label: 'Careers', section: 'contact', tab: 'contact' }, // no Careers section yet -> Contact
-  { id: 'contact', label: 'Contact', section: 'contact', tab: 'contact' }
-];
 
 export default function App() {
   const [layoutMode, setLayoutMode] = useState('splitShowcase');
   const [workspaceTab, setWorkspaceTab] = useState('services');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
-  const [logoFailed, setLogoFailed] = useState(false);
 
   // Project scopes used by the quote modal
   const scopePresets = {
@@ -308,7 +299,6 @@ export default function App() {
   };
 
   const navigateTo = (sectionId, tabName) => {
-    setMobileMenuOpen(false);
     if (layoutMode === 'tabbedWorkspace' && tabName) {
       setWorkspaceTab(tabName);
       const ws = document.getElementById('workspace-anchor');
@@ -1197,63 +1187,19 @@ export default function App() {
         </div>
       </div>
 
-      {/* MAIN NAVBAR */}
-      <header className="t360-nb">
-        <div className="t360-nb__inner">
-          <div
-            className="t360-nb__logo"
-            onClick={() => { setActiveNav('home'); navigateTo('home', 'services'); }}
-          >
-            {logoFailed ? (
-              <span className="t360-nb__logo-text">Thiran<span>360AI</span></span>
-            ) : (
-              <img src={LOGO_SRC} alt="Thiran360AI" onError={() => setLogoFailed(true)} />
-            )}
-          </div>
+      <Navbar
+        activeId={activeNav}
+        logoSrc={LOGO_SRC}
+        onNavigate={(id, tab) => {
+          setActiveNav(id);
+          navigateTo(id, tab);
+        }}
+      />
 
-          <nav className="t360-nb__pill" aria-label="Primary">
-            {NAV_LINKS.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                className={`t360-nb__link ${activeNav === l.id ? 'is-active' : ''}`}
-                onClick={() => { setActiveNav(l.id); navigateTo(l.section, l.tab); }}
-              >
-                {l.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="t360-nb__right">
-            <button type="button" className="t360-nb__cta" onClick={() => setQuoteModalOpen(true)}>
-              Get Quote
-            </button>
-            <button
-              type="button"
-              className="t360-nb__burger"
-              aria-label="Toggle menu"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? '✕' : '☰'}
-            </button>
-          </div>
-        </div>
-
-        <div className={`t360-nb__panel ${mobileMenuOpen ? 'is-open' : ''}`}>
-          {NAV_LINKS.map((l) => (
-            <button
-              key={l.id}
-              type="button"
-              className={`t360-nb__link ${activeNav === l.id ? 'is-active' : ''}`}
-              onClick={() => { setActiveNav(l.id); navigateTo(l.section, l.tab); }}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
-      </header>
-
-      <Hero onStart={() => setQuoteModalOpen(true)} />
+      <Hero
+        onStart={() => setQuoteModalOpen(true)}
+        onLearnMore={() => navigateTo('about', 'about')}
+      />
 
       {/* =====================================================================
           BODY CONTENT — TABBED WORKSPACE OR FULL DARK-BLUE SCROLL

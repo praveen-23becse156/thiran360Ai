@@ -1,141 +1,156 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500&display=swap');
-
-#thiran-main-header {
+.t360-nav {
   position: sticky;
   top: 0;
-  z-index: 9999;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 18px 48px;
-  background: #000;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(5, 8, 16, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-#thiran-main-header .thiran-nav-container {
+.t360-nav__inner {
   display: flex;
-  max-width: 1440px;
+  max-width: 1400px;
   margin: 0 auto;
+  padding: 14px 32px;
   align-items: center;
-  justify-content: space-between;
-  background: transparent;
+  gap: 28px;
 }
 
-#thiran-main-header .thiran-brand-logo {
-  display: inline-flex;
-  align-items: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  text-decoration: none;
-}
-
-#thiran-main-header .thiran-nav-right {
+.t360-nav__logo {
   display: flex;
-  align-items: center;
-  gap: 36px;
   padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-#thiran-main-header .thiran-nav-links {
-  display: flex;
   align-items: center;
-  gap: 32px;
-  margin: 0;
-  padding: 0;
   border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  list-style: none;
-}
-
-#thiran-main-header .thiran-nav-links a {
-  padding: 0;
-  background: transparent;
-  color: #e5e7eb;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-#thiran-main-header .thiran-nav-links a:hover {
-  color: #fff;
-}
-
-#thiran-main-header .thiran-nav-links a.active {
-  color: #4da3ff;
-  font-weight: 500;
-}
-
-#thiran-main-header .thiran-contact-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 26px;
-  border: none;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #00b4e6 0%, #00d8b6 100%);
-  box-shadow: none;
-  color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-#thiran-main-header .thiran-contact-btn:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
-}
-
-#thiran-main-header .thiran-menu-toggle {
-  display: none;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  background: transparent;
-  color: #e5e7eb;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
+  background: none;
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
-  #thiran-main-header {
-    padding: 16px 20px;
+.t360-nav__logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.t360-nav__links {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.t360-nav__link {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.t360-nav__link:hover {
+  background: rgba(56, 189, 248, 0.08);
+  color: #38bdf8;
+}
+
+.t360-nav__link.is-active {
+  color: #3b82f6;
+}
+
+.t360-nav__cta {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #14c8b8 100%);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.t360-nav__cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.4);
+}
+
+.t360-nav__cta--mobile {
+  display: none;
+}
+
+.t360-nav__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 11px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.7);
+  cursor: pointer;
+}
+
+.t360-nav__burger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+@media (max-width: 960px) {
+  .t360-nav__inner {
+    padding: 12px 18px;
   }
 
-  #thiran-main-header .thiran-menu-toggle {
-    display: inline-block;
+  .t360-nav__logo img {
+    height: 36px;
   }
 
-  #thiran-main-header .thiran-nav-right {
+  .t360-nav__cta--desktop {
+    display: none;
+  }
+
+  .t360-nav__burger {
+    display: flex;
+  }
+
+  .t360-nav__links {
     position: absolute;
     top: 100%;
     right: 0;
     left: 0;
     display: none;
+    margin-left: 0;
+    padding: 16px 18px 20px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: #000;
+    align-items: stretch;
+    gap: 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(5, 8, 16, 0.97);
   }
 
-  #thiran-main-header .thiran-nav-right.is-open {
+  .t360-nav__links.is-open {
     display: flex;
   }
 
-  #thiran-main-header .thiran-nav-links {
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+  .t360-nav__link {
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  .t360-nav__cta--mobile {
+    display: block;
+    margin-top: 10px;
   }
 }

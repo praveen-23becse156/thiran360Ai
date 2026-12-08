@@ -6,98 +6,74 @@ const LINKS = [
   { id: 'services', label: 'Services', tab: 'services' },
   { id: 'products', label: 'Products', tab: 'products' },
   { id: 'about', label: 'About', tab: 'about' },
-  { id: 'contact', label: 'Careers', tab: 'contact' }
+  { id: 'careers', label: 'Careers', tab: 'contact', target: 'contact' }
 ];
 
-export default function Navbar({ onNavigate = () => {} }) {
+export default function Navbar({
+  activeId = 'home',
+  onNavigate = () => {},
+  logoSrc = '/Thiran360.png'
+}) {
   const [open, setOpen] = useState(false);
 
-  const navigate = (id, tab) => {
+  const go = (id, tab = id) => {
+    const link = LINKS.find((item) => item.id === id);
+    onNavigate(link?.target || id, link?.tab || tab);
     setOpen(false);
-    onNavigate(id, tab);
   };
 
   return (
-    <header id="thiran-main-header">
-      <nav className="thiran-nav-container" aria-label="Primary Navigation">
-        <a
-          href="#home"
-          className="thiran-brand-logo"
-          aria-label="THIRAN360AI"
-          onClick={(event) => {
-            event.preventDefault();
-            navigate('home', 'services');
-          }}
+    <header className="t360-nav">
+      <div className="t360-nav__inner">
+        <button
+          type="button"
+          className="t360-nav__logo"
+          onClick={() => go('home', 'services')}
+          aria-label="Thiran360 AI home"
         >
-          <svg
-            width="215"
-            height="36"
-            viewBox="0 0 280 46"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="thiranGrad" x1="0" y1="23" x2="280" y2="23" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#2979FF" />
-                <stop offset="50%" stopColor="#00ACC1" />
-                <stop offset="100%" stopColor="#1DE9B6" />
-              </linearGradient>
-            </defs>
-            <text
-              x="0"
-              y="34"
-              fill="url(#thiranGrad)"
-              fontFamily="Orbitron, sans-serif"
-              fontWeight="800"
-              fontSize="27"
-              letterSpacing="1.5"
+          <img src={logoSrc} alt="Thiran360 AI" />
+        </button>
+
+        <nav className={`t360-nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
+          {LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              className={`t360-nav__link ${activeId === link.id ? 'is-active' : ''}`}
+              onClick={() => go(link.id, link.tab)}
             >
-              THIRAN<tspan fontWeight="600">360</tspan><tspan fontSize="23">AI</tspan>
-            </text>
-          </svg>
-        </a>
+              {link.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="t360-nav__cta t360-nav__cta--mobile"
+            onClick={() => go('contact')}
+          >
+            Contact us
+          </button>
+        </nav>
 
         <button
           type="button"
-          className="thiran-menu-toggle"
-          aria-expanded={open}
-          aria-label="Toggle menu"
-          onClick={() => setOpen((isOpen) => !isOpen)}
+          className="t360-nav__cta t360-nav__cta--desktop"
+          onClick={() => go('contact')}
         >
-          Menu
+          Contact us
         </button>
 
-        <div className={`thiran-nav-right ${open ? 'is-open' : ''}`}>
-          <ul className="thiran-nav-links">
-            {LINKS.map((link, index) => (
-              <li key={`${link.label}-${index}`}>
-                <a
-                  href={`#${link.id}`}
-                  className={index === 0 ? 'active' : ''}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    navigate(link.id, link.tab);
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#contact"
-            className="thiran-contact-btn"
-            onClick={(event) => {
-              event.preventDefault();
-              navigate('contact', 'contact');
-            }}
-          >
-            Contact us
-          </a>
-        </div>
-      </nav>
+        <button
+          type="button"
+          className="t360-nav__burger"
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
     </header>
   );
 }

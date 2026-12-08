@@ -1,7 +1,7 @@
 import React from 'react';
 import './Hero.css';
 
-const LOGO_SRC = '/Thiran360.png';
+const LOGO_SRC = '/hero-image.jpeg';
 
 export default function Hero({ onStart = () => {}, image = LOGO_SRC }) {
   return (

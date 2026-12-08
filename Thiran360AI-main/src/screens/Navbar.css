@@ -1,127 +1,122 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500&display=swap');
 
-.t360-site-header {
+#thiran-main-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  box-sizing: border-box;
   width: 100%;
   padding: 18px 48px;
-  background-color: #020406;
-  color: #e6eaee;
+  background: #000;
 }
 
-.t360-navbar {
+#thiran-main-header .thiran-nav-container {
+  display: flex;
   max-width: 1440px;
   margin: 0 auto;
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  background: transparent;
 }
 
-.t360-brand {
+#thiran-main-header .thiran-brand-logo {
   display: inline-flex;
-  flex-shrink: 0;
   align-items: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   text-decoration: none;
 }
 
-.t360-brand-text {
-  display: inline-flex;
-  align-items: baseline;
-  background: linear-gradient(90deg, #2575fc 0%, #00b4c6 55%, #00d2a0 100%);
-  background-clip: text;
-  color: transparent;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.t360-ai-suffix {
-  margin-left: 2px;
-  font-size: 18px;
-  font-weight: 600;
-  text-transform: lowercase;
-}
-
-.t360-nav-right {
+#thiran-main-header .thiran-nav-right {
   display: flex;
   align-items: center;
   gap: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-.t360-nav-links {
+#thiran-main-header .thiran-nav-links {
   display: flex;
   align-items: center;
   gap: 32px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   list-style: none;
 }
 
-.t360-nav-links a {
-  color: #e6eaee;
+#thiran-main-header .thiran-nav-links a {
+  padding: 0;
+  background: transparent;
+  color: #e5e7eb;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.2;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.t360-nav-links a:hover {
+#thiran-main-header .thiran-nav-links a:hover {
   color: #fff;
 }
 
-.t360-nav-links a.is-active {
+#thiran-main-header .thiran-nav-links a.active {
   color: #4da3ff;
   font-weight: 500;
 }
 
-.t360-btn-contact {
+#thiran-main-header .thiran-contact-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
+  padding: 12px 26px;
+  border: none;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #00b8e6 0%, #00d4b6 100%);
-  box-shadow: 0 4px 18px rgba(0, 198, 200, 0.22);
+  background: linear-gradient(90deg, #00b4e6 0%, #00d8b6 100%);
+  box-shadow: none;
   color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.t360-btn-contact:hover {
+#thiran-main-header .thiran-contact-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(0, 212, 182, 0.35);
-  opacity: 0.97;
+  opacity: 0.92;
 }
 
-.t360-menu-toggle {
+#thiran-main-header .thiran-menu-toggle {
   display: none;
   padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 8px;
   background: transparent;
-  color: #e6eaee;
+  color: #e5e7eb;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14px;
   cursor: pointer;
 }
 
 @media (max-width: 900px) {
-  .t360-site-header {
+  #thiran-main-header {
     padding: 16px 20px;
   }
 
-  .t360-menu-toggle {
+  #thiran-main-header .thiran-menu-toggle {
     display: inline-block;
   }
 
-  .t360-nav-right {
+  #thiran-main-header .thiran-nav-right {
     position: absolute;
-    z-index: 50;
-    top: 70px;
+    top: 100%;
     right: 0;
     left: 0;
     display: none;
@@ -130,14 +125,14 @@
     gap: 20px;
     padding: 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background-color: #020406;
+    background: #000;
   }
 
-  .t360-nav-right.is-open {
+  #thiran-main-header .thiran-nav-right.is-open {
     display: flex;
   }
 
-  .t360-nav-links {
+  #thiran-main-header .thiran-nav-links {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;

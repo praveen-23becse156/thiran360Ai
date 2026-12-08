@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Hero from './Hero';
+import Navbar from './Navbar';
 
 // 4 Rich Dark-Blue Layout Modes
 const DARK_BLUE_MODES = {
@@ -88,7 +89,6 @@ const DARK_BLUE_MODES = {
 export default function App() {
   const [layoutMode, setLayoutMode] = useState('splitShowcase');
   const [workspaceTab, setWorkspaceTab] = useState('services');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Project scopes used by the quote modal
   const scopePresets = {
@@ -295,7 +295,6 @@ export default function App() {
   };
 
   const navigateTo = (sectionId, tabName) => {
-    setMobileMenuOpen(false);
     if (layoutMode === 'tabbedWorkspace' && tabName) {
       setWorkspaceTab(tabName);
       const ws = document.getElementById('workspace-anchor');
@@ -1150,144 +1149,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* MAIN NAVBAR */}
-      <nav
-        style={{
-          background: 'rgba(5, 11, 24, 0.9)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: `1px solid ${c.border}`,
-          padding: '15px 24px'
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1220px',
-            margin: '0 auto',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
-        >
-          <div
-            onClick={() => navigateTo('home', 'services')}
-            style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-          >
-            <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '12px',
-                background: c.primaryGrad,
-                color: '#FFFFFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 800,
-                fontSize: '0.88rem',
-                boxShadow: '0 6px 18px rgba(37, 99, 235, 0.4)'
-              }}
-            >
-              T360
-            </div>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.4px' }}>
-                Thiran<span style={{ color: c.accent }}>360AI</span>
-              </div>
-              <div style={{ fontSize: '0.72rem', color: c.muted, fontWeight: 600 }}>
-                {activeTheme.tag}
-              </div>
-            </div>
-          </div>
-
-          <div className="desktop-nav" style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-            <span onClick={() => navigateTo('home', 'services')} style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.92rem' }}>
-              Home
-            </span>
-            <span onClick={() => navigateTo('services', 'services')} style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.92rem' }}>
-              Services
-            </span>
-            <span onClick={() => navigateTo('products', 'products')} style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.92rem' }}>
-              Products
-            </span>
-            <span onClick={() => navigateTo('about', 'about')} style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.92rem' }}>
-              About
-            </span>
-            <span onClick={() => navigateTo('contact', 'contact')} style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.92rem' }}>
-              Contact
-            </span>
-            <button
-              onClick={() => setQuoteModalOpen(true)}
-              style={{
-                background: c.primaryGrad,
-                color: '#FFFFFF',
-                border: 'none',
-                padding: '10px 20px',
-                borderRadius: '12px',
-                fontWeight: 700,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                boxShadow: '0 8px 20px rgba(37, 99, 235, 0.35)'
-              }}
-            >
-              Get Quote →
-            </button>
-          </div>
-
-          <button
-            className="mobile-nav-btn"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            style={{
-              display: 'none',
-              background: c.surfaceAlt,
-              border: `1px solid ${c.border}`,
-              color: c.accent,
-              padding: '8px 12px',
-              borderRadius: '10px',
-              fontWeight: 800,
-              cursor: 'pointer'
-            }}
-          >
-            {mobileMenuOpen ? '✕' : '☰'}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div style={{ paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {[
-              { label: 'Home', id: 'home', tab: 'services' },
-              { label: 'Services', id: 'services', tab: 'services' },
-              { label: 'Products', id: 'products', tab: 'products' },
-              { label: 'About', id: 'about', tab: 'about' },
-              { label: 'Contact', id: 'contact', tab: 'contact' }
-            ].map((item) => (
-              <div
-                key={item.label}
-                onClick={() => navigateTo(item.id, item.tab)}
-                style={{ padding: '8px 4px', fontWeight: 700, borderBottom: `1px solid ${c.border}`, cursor: 'pointer' }}
-              >
-                {item.label}
-              </div>
-            ))}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setQuoteModalOpen(true);
-              }}
-              style={{
-                background: c.primaryGrad,
-                color: '#FFFFFF',
-                border: 'none',
-                padding: '11px',
-                borderRadius: '10px',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              Get Quote →
-            </button>
-          </div>
-        )}
-      </nav>
+      <Navbar onNavigate={navigateTo} />
 
       <Hero onStart={() => setQuoteModalOpen(true)} />
 

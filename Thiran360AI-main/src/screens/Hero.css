@@ -1,31 +1,37 @@
+/* ===== Hero: dark navy theme (replace your whole Hero.css with this) ===== */
 .t360-hero {
-  min-height: 100vh;
-  padding: 150px 90px 90px;
+  min-height: calc(100vh - 140px);
+  padding: 70px 90px 90px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 60px;
   align-items: center;
   color: #fff;
+  background:
+    radial-gradient(900px 560px at 12% 18%, rgba(37, 99, 235, 0.30), transparent 60%),
+    radial-gradient(800px 560px at 88% 88%, rgba(6, 182, 212, 0.22), transparent 60%),
+    linear-gradient(180deg, #07112b 0%, #08142e 55%, #050b1a 100%);
 }
 
 .t360-hero__badge {
   display: inline-block;
   padding: 10px 22px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   color: #7dd3fc;
-  font-size: 0.85rem;
   font-weight: 700;
+  font-size: 0.85rem;
   letter-spacing: 1.5px;
 }
 
 .t360-hero h1 {
-  margin: 28px 0 22px;
   font-size: clamp(2.4rem, 5.2vw, 5rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -2px;
+  margin: 28px 0 22px;
+  color: #fff;
 }
 
 .t360-hero h1 span {
@@ -35,9 +41,9 @@
 }
 
 .t360-hero p {
-  max-width: 560px;
   color: #cbd5e1;
   font-size: 1.25rem;
+  max-width: 560px;
   line-height: 1.6;
 }
 
@@ -46,15 +52,15 @@
   padding: 17px 38px;
   border: 0;
   border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
   background: linear-gradient(135deg, #2563eb, #06b6d4);
   box-shadow: 0 12px 34px rgba(6, 182, 212, 0.35);
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
   transition: transform 0.25s, box-shadow 0.25s;
 }
-
 .t360-hero__btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgba(6, 182, 212, 0.5);
@@ -62,28 +68,24 @@
 
 .t360-hero__card {
   height: 470px;
+  border-radius: 30px;
   overflow: hidden;
   border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 30px;
-  background: linear-gradient(135deg, #0b2a4a, #0a1a3a 60%, #10294d);
   box-shadow: 0 30px 80px rgba(2, 6, 23, 0.6), 0 0 60px rgba(37, 99, 235, 0.25);
+  background: linear-gradient(135deg, #0b2a4a, #0a1a3a 60%, #10294d);
 }
-
 .t360-hero__card img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 900px) {
   .t360-hero {
     grid-template-columns: 1fr;
-    gap: 40px;
     padding: 120px 24px 60px;
+    gap: 40px;
   }
-
-  .t360-hero__card {
-    height: 320px;
-  }
+  .t360-hero__card { height: 320px; }
 }

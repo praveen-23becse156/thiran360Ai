@@ -4,7 +4,7 @@
   min-height: calc(100vh - 78px);
   max-width: 1400px;
   margin: 0 auto;
-  padding: 60px 32px;
+  padding: 160px 32px 60px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
@@ -118,7 +118,7 @@
 @media (max-width: 960px) {
   .t360-hero {
     min-height: auto;
-    padding: 40px 18px 56px;
+    padding: 150px 18px 56px;
     grid-template-columns: 1fr;
     gap: 36px;
   }

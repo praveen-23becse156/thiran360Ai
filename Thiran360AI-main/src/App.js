@@ -92,7 +92,6 @@ const LOGO_SRC = '/Thiran360Ai.png';
 export default function App() {
   const [layoutMode, setLayoutMode] = useState('splitShowcase');
   const [workspaceTab, setWorkspaceTab] = useState('services');
-  const [activeNav, setActiveNav] = useState('home');
 
   // Project scopes used by the quote modal
   const scopePresets = {
@@ -1087,7 +1086,7 @@ export default function App() {
         }
         @media (max-width: 600px) {
           body { font-size: 14px; }
-          section { padding-top: 56px !important; padding-bottom: 56px !important; }
+          section:not(.t360-hero) { padding-top: 56px !important; padding-bottom: 56px !important; }
           .hero-mobile { padding: 48px 16px 56px !important; }
           .hero-mobile h1 { font-size: clamp(2rem, 10.5vw, 3rem) !important; line-height: 1.08 !important; }
           .hero-mobile p { font-size: 0.96rem !important; }
@@ -1187,14 +1186,7 @@ export default function App() {
         </div>
       </div>
 
-      <Navbar
-        activeId={activeNav}
-        logoSrc={LOGO_SRC}
-        onNavigate={(id, tab) => {
-          setActiveNav(id);
-          navigateTo(id, tab);
-        }}
-      />
+      <Navbar logoSrc={LOGO_SRC} onNavigate={navigateTo} />
 
       <Hero
         onStart={() => setQuoteModalOpen(true)}

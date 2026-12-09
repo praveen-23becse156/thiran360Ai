@@ -1,1379 +1,210 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiran360AI — Midnight Navy & Royal Cobalt Edition</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter and Orbitron -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            midnight: '#040914',
-            navyDeep: '#071024',
-            navyCard: '#0B1730',
-            cobalt: '#1D63ED',
-            skyGlow: '#38BDF8',
-          },
-          animation: {
-            'float-slow': 'floatSlow 8s ease-in-out infinite',
-            'float-delayed': 'floatSlow 10s ease-in-out 3s infinite',
-            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-          },
-          keyframes: {
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
-              '50%': { transform: 'translateY(-18px) scale(1.03)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.45' },
-              '50%': { opacity: '0.8' },
-            },
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* Base iOS-inspired Midnight Navy Glassmorphism Styling */
-    html, body {
-      background-color: #040914;
-      color: #F8FAFC;
-      overflow-x: hidden;
-      width: 100%;
-    }
-
-    /* Hide scrollbars cleanly for mobile horizontal pill rails */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Blend the previous cobalt blue with the midnight-navy base */
-    .ios-mesh-bg {
-      background-image:
-        radial-gradient(ellipse at 14% 8%, rgba(37, 99, 235, 0.2) 0%, transparent 38%),
-        radial-gradient(ellipse at 86% 48%, rgba(14, 165, 233, 0.1) 0%, transparent 34%),
-        linear-gradient(135deg, #0B1B38 0%, #040914 52%, #08172D 100%);
-      background-attachment: fixed;
-    }
-
-    /* Frosted iOS Glass Surface */
-    .ios-glass {
-      background: linear-gradient(145deg, rgba(14, 28, 56, 0.72) 0%, rgba(8, 17, 36, 0.84) 100%);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .ios-glass-card {
-      background: linear-gradient(160deg, rgba(16, 32, 64, 0.62) 0%, rgba(9, 19, 40, 0.78) 100%);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(96, 165, 250, 0.14);
-      box-shadow: 0 12px 32px -10px rgba(2, 6, 23, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ios-glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.42);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 44px -12px rgba(29, 99, 237, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-    }
-
-    /* Royal Cobalt Primary Button */
-    .btn-cobalt {
-      background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
-      box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-cobalt:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px -4px rgba(14, 165, 233, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      filter: brightness(1.06);
-    }
-
-    .btn-cobalt:active {
-      transform: scale(0.98);
-    }
-
-    /* Pill Badge */
-    .ios-pill {
-      background: rgba(29, 99, 237, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #60A5FA;
-      letter-spacing: 0.08em;
-    }
-
-    /* Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #040914;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #172B52;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2563EB;
-    }
-
-    html,
-    body,
-    #root {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      display: block !important;
-    }
-
-    .container,
-    [class*="container"],
-    [class*="wrapper"],
-    [class*="inner"] {
-      max-width: 100% !important;
-      width: 100% !important;
-    }
-
-    .hero,
-    .hero-section,
-    section {
-      padding-left: 32px !important;
-      padding-right: 32px !important;
-    }
-  </style>
-</head>
-<body class="ios-mesh-bg font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
-
-  <div id="navbar-root"></div>
-
-  <main class="relative z-10">
-
-    <!-- 2. HERO SECTION & INTERACTIVE SCOPE ESTIMATOR -->
-    <section id="home" class="pt-[160px] pb-16 sm:pt-[170px] sm:pb-20 lg:pt-[190px] lg:pb-28 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-
-          <!-- Left Column: Hero Copy & Stats -->
-          <div class="lg:col-span-7 space-y-5 sm:space-y-7 reveal visible">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ios-pill text-[11px] sm:text-xs font-semibold uppercase">
-              <span class="text-sky-400">&#10022;</span>
-              <span>AI-Powered Software Powerhouse</span>
-            </div>
-
-            <h1 class="text-[2.15rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
-              Transform Ideas Into
-              <span class="block mt-1 bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                Digital Reality
-              </span>
-            </h1>
-
-            <p class="text-sm sm:text-base lg:text-lg text-slate-300/90 max-w-2xl leading-relaxed">
-              Enterprise web applications, cross-platform mobile apps, IoT ecosystems, and custom AI automation engineered for modern businesses.
-            </p>
-
-            <!-- Hero CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-              <a href="#products" class="btn-cobalt px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-white inline-flex items-center justify-center gap-2">
-                <span>Explore Products</span>
-                <span>&rarr;</span>
-              </a>
-              <a href="#contact" class="px-6 py-3.5 rounded-2xl ios-glass-card text-sm sm:text-base font-semibold text-slate-100 hover:text-white text-center">
-                Estimate Your Project
-              </a>
-            </div>
-
-            <!-- 4 Glass Stat Pills -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 pt-2 sm:pt-4">
-              <div class="ios-glass-card rounded-2xl p-3.5 sm:p-4 text-center">
-                <div class="text-xl sm:text-2xl font-extrabold text-white">60+</div>
-                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">Projects</div>
-              </div>
-              <div class="ios-glass-card rounded-2xl p-3.5 sm:p-4 text-center">
-                <div class="text-xl sm:text-2xl font-extrabold text-white">40+</div>
-                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">Partners</div>
-              </div>
-              <div class="ios-glass-card rounded-2xl p-3.5 sm:p-4 text-center">
-                <div class="text-xl sm:text-2xl font-extrabold text-white">48+</div>
-                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">Engineers</div>
-              </div>
-              <div class="ios-glass-card rounded-2xl p-3.5 sm:p-4 text-center">
-                <div class="text-xl sm:text-2xl font-extrabold text-white">5+ Yrs</div>
-                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">Experience</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Scope Estimator -->
-          <div class="lg:col-span-5 reveal visible">
-            <div class="ios-glass rounded-3xl p-5 sm:p-7 relative overflow-hidden">
-              <!-- Subtle top sheen -->
-              <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"></div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h2 class="text-base sm:text-lg font-bold text-white">Interactive Scope Estimator</h2>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/25 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Live Calculator
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-400 mb-4 sm:mb-5">
-                Choose your solution type to preview estimated timeline, budget, and stack:
-              </p>
-
-              <!-- 2x2 Solution Type Selector -->
-              <div id="estimatorTabs" class="grid grid-cols-2 gap-2 sm:gap-2.5 mb-4 sm:mb-5">
-                <button data-scope="web" class="scope-btn active-scope py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-white btn-cobalt transition-all">
-                  Web App
-                </button>
-                <button data-scope="mobile" class="scope-btn py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 bg-[#0A162E]/90 border border-sky-400/15 hover:border-sky-400/40 transition-all">
-                  Mobile App
-                </button>
-                <button data-scope="iot" class="scope-btn py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 bg-[#0A162E]/90 border border-sky-400/15 hover:border-sky-400/40 transition-all">
-                  IoT System
-                </button>
-                <button data-scope="ai" class="scope-btn py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 bg-[#0A162E]/90 border border-sky-400/15 hover:border-sky-400/40 transition-all">
-                  AI Bot
-                </button>
-              </div>
-
-              <!-- Timeline & Investment Boxes -->
-              <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-3.5">
-                <div class="rounded-2xl bg-[#071126]/90 border border-sky-400/15 p-3.5 sm:p-4">
-                  <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">Est. Timeline</div>
-                  <div id="estTimeline" class="text-base sm:text-xl font-bold text-sky-400 mt-1">4 &ndash; 6 Weeks</div>
-                </div>
-                <div class="rounded-2xl bg-[#071126]/90 border border-sky-400/15 p-3.5 sm:p-4">
-                  <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">Est. Investment</div>
-                  <div id="estBudget" class="text-base sm:text-xl font-bold text-white mt-1">&#8377;1.2L &ndash; &#8377;2.8L</div>
-                </div>
-              </div>
-
-              <!-- Dedicated Squad & Stack -->
-              <div class="rounded-2xl bg-[#071126]/90 border border-sky-400/15 p-3.5 sm:p-4 mb-4 sm:mb-5">
-                <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">Dedicated Squad</div>
-                <div id="estSquad" class="text-xs sm:text-sm font-semibold text-white mt-1 mb-3">
-                  4 Specialists (UI/UX, React, Node, QA)
-                </div>
-                <div id="estStack" class="flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">React 19</span>
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">Next.js</span>
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">PostgreSQL</span>
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">AWS Cloud</span>
-                </div>
-              </div>
-
-              <!-- Lock Estimate Action -->
-              <button id="lockEstimateBtn" class="w-full btn-cobalt py-3.5 px-4 sm:px-5 rounded-2xl text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2">
-                <span id="lockEstimateLabel">Lock This Web App Estimate</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. COMPREHENSIVE TECHNOLOGY SOLUTIONS (INTERACTIVE SPLIT PANEL) -->
-    <section id="services" class="py-16 sm:py-20 lg:py-28 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
-          <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">
-            Capabilities &amp; Stack
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Comprehensive <span class="text-sky-400">Technology Solutions</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-3">
-            End-to-end engineering services tailored to accelerate digital transformation across web, mobile, IoT, and AI.
-          </p>
-        </div>
-
-        <!-- Split Workspace: Horizontal Pill Rail on Mobile, Vertical Sidebar on Desktop -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch reveal">
-          <!-- Left / Top Service Selector -->
-          <div id="serviceMenu" class="lg:col-span-5 flex lg:flex-col gap-2.5 sm:gap-3 overflow-x-auto lg:overflow-visible no-scrollbar pb-2 lg:pb-0 snap-x">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Right / Bottom Detail Glass Panel -->
-          <div class="lg:col-span-7 ios-glass rounded-3xl p-5 sm:p-8 lg:p-9 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-3.5 sm:gap-4 mb-5">
-                <div id="srvIconBox" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
-                  <!-- Icon injected via JS -->
-                </div>
-                <div>
-                  <span id="srvBadge" class="inline-block px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-500/20 text-sky-300 border border-sky-400/25 mb-1">
-                    Full-Stack Web
-                  </span>
-                  <h3 id="srvTitle" class="text-xl sm:text-2xl font-bold text-white">Web Development</h3>
-                </div>
-              </div>
-
-              <p id="srvDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 sm:mb-7">
-                High-performance SaaS dashboards, corporate portals, and scalable e-commerce architectures built with modern cloud-native standards.
-              </p>
-
-              <!-- Key Deliverables -->
-              <div class="mb-6 sm:mb-7">
-                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">Key Deliverables</div>
-                <div id="srvDeliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-
-              <!-- Technology Stack -->
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">Technology Stack</div>
-                <div id="srvStack" class="flex flex-wrap gap-2">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-7 sm:mt-8 pt-5 sm:pt-6 border-t border-sky-400/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
-              <span class="text-xs sm:text-sm text-slate-400">Need a custom architecture plan?</span>
-              <button id="startServiceProjectBtn" class="w-full sm:w-auto btn-cobalt px-6 py-3.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
-                <span id="startServiceLabel">Start Web Development Project</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. READY-TO-DEPLOY ENTERPRISE PLATFORMS (PRODUCTS) -->
-    <section id="products" class="py-16 sm:py-20 lg:py-28 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
-          <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">
-            SaaS &amp; AI Products
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Ready-to-Deploy <span class="text-sky-400">Enterprise Platforms</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-3">
-            Battle-tested proprietary SaaS, EdTech, IoT, and AI suites built for rapid organizational rollout.
-          </p>
-        </div>
-
-        <!-- Category Filter Tabs (Horizontal scroll on narrow screens, centered wrap on tablet/desktop) -->
-        <div id="productFilters" class="flex sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-12 overflow-x-auto no-scrollbar pb-2 sm:pb-0 reveal">
-          <button data-cat="All" class="prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold btn-cobalt text-white">All</button>
-          <button data-cat="AI Suite" class="prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ios-glass-card text-slate-300">AI Suite</button>
-          <button data-cat="SaaS ERP" class="prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ios-glass-card text-slate-300">SaaS ERP</button>
-          <button data-cat="IoT Cloud" class="prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ios-glass-card text-slate-300">IoT Cloud</button>
-          <button data-cat="EdTech" class="prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ios-glass-card text-slate-300">EdTech</button>
-        </div>
-
-        <!-- Product Cards Grid -->
-        <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ABOUT THIRAN360AI, STORY/VALUES & THE THIRAN360AI ADVANTAGE -->
-    <section id="about" class="py-16 sm:py-20 lg:py-28 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
-
-        <!-- Top Spotlight: Talent (Thiran) + CEO Card -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center reveal">
-          <div class="lg:col-span-7 space-y-4 sm:space-y-5">
-            <div class="text-xs font-bold uppercase tracking-widest text-sky-400">About Thiran360AI</div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-              Where Talent (Thiran) Meets <span class="text-sky-400">360&deg; AI Engineering</span>
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              <strong class="text-white">Thiran</strong> stands for innate skill and engineering craftsmanship. Our <strong class="text-white">360&deg; approach</strong> unites product design, full-stack web &amp; mobile apps, IoT hardware integration, and enterprise AI under one roof.
-            </p>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Backed by 48+ engineers and 60+ successful deliveries across Gobichettipalayam, Chennai, and Bengaluru, we help businesses scale with confidence.
-            </p>
-          </div>
-
-          <!-- CEO Quote Glass Card -->
-          <div class="lg:col-span-5">
-            <div class="ios-glass rounded-3xl p-6 sm:p-7">
-              <div class="flex items-center gap-3.5 sm:gap-4 mb-4 sm:mb-5">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl btn-cobalt flex items-center justify-center font-bold text-white text-sm sm:text-base shrink-0">
-                  MG
-                </div>
-                <div>
-                  <div class="text-sm sm:text-base font-bold text-white">Maanickavasagar G</div>
-                  <div class="text-xs font-medium text-sky-400">Chief Executive Officer &amp; Founder</div>
-                </div>
-              </div>
-              <blockquote class="text-sm sm:text-base italic text-slate-300 leading-relaxed">
-                &ldquo;At Thiran, our vision is to empower innovation through intelligence &mdash; creating tech that doesn&rsquo;t just work, but inspires.&rdquo;
-              </blockquote>
-            </div>
-          </div>
-        </div>
-
-        <!-- Our Story & Our Values Dual Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 reveal">
-          <div class="ios-glass-card rounded-3xl p-6 sm:p-8">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4 sm:mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-sky-400 mb-4 sm:mb-5">Our Story</h3>
-            <div class="space-y-3 sm:space-y-3.5 text-sm text-slate-300 leading-relaxed">
-              <p><strong class="text-white">About Thiran:</strong> The name &lsquo;Thiran&rsquo; symbolizes talent and ability&mdash;qualities that define our engineering team.</p>
-              <p><strong class="text-white">360 Approach:</strong> Represents our all-encompassing approach to development&mdash;considering every architectural and UX angle.</p>
-              <p><strong class="text-white">Artificial Intelligence:</strong> Reflects our commitment to creating forward-thinking, transformative digital experiences.</p>
-            </div>
-          </div>
-
-          <div class="ios-glass-card rounded-3xl p-6 sm:p-8">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-sky-400 mb-4 sm:mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 6-8 12L4 9l8-6z" />
-              </svg>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold text-sky-400 mb-4 sm:mb-5">Our Values</h3>
-            <div class="space-y-3 sm:space-y-3.5 text-sm text-slate-300 leading-relaxed">
-              <p><strong class="text-white">Our Vision:</strong> To become a global leader in intelligent digital transformation and enterprise SaaS innovation.</p>
-              <p><strong class="text-white">Our Mission:</strong> To craft future-ready experiences by blending creativity, clean engineering, and AI strategy.</p>
-              <p><strong class="text-white">Innovation:</strong> We constantly push boundaries, harnessing emerging cloud and AI technologies for measurable ROI.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- The Thiran360AI Advantage (2x2 iOS Cards on Tablet/Desktop, 1-Col on Mobile) -->
-        <div class="reveal">
-          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">
-              Why Choose Us
-            </span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
-              The <span class="text-sky-400">Thiran360AI Advantage</span>
-            </h3>
-            <p class="text-slate-400 text-sm sm:text-base mt-2">
-              Discover what sets us apart in the world of enterprise technology solutions.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            <div class="ios-glass-card rounded-3xl p-6 sm:p-7 text-center">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h4 class="text-base sm:text-lg font-bold text-white mb-2">Innovation First</h4>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                We stay ahead of technology trends, implementing cutting-edge AI &amp; cloud solutions that give your business a competitive edge.
-              </p>
-            </div>
-
-            <div class="ios-glass-card rounded-3xl p-6 sm:p-7 text-center">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h4 class="text-base sm:text-lg font-bold text-white mb-2">Client-Centric Approach</h4>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Your success is our priority. We work closely with you to understand your goals and deliver solutions that exceed expectations.
-              </p>
-            </div>
-
-            <div class="ios-glass-card rounded-3xl p-6 sm:p-7 text-center">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h4 class="text-base sm:text-lg font-bold text-white mb-2">Rapid Execution</h4>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Agile sprints, automated CI/CD pipelines, and modular architectures ensure fast MVP launches without compromising stability.
-              </p>
-            </div>
-
-            <div class="ios-glass-card rounded-3xl p-6 sm:p-7 text-center">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h4 class="text-base sm:text-lg font-bold text-white mb-2">Quality Assurance</h4>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Rigorous security audits, automated testing, and enterprise SLA monitoring guarantee rock-solid production reliability.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 6. TRUSTED GLOBAL TECHNOLOGY PARTNERS & INDUSTRY CLIENTS -->
-    <section class="py-16 sm:py-20 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14 reveal">
-        <div class="text-center max-w-2xl mx-auto">
-          <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">
-            Partnerships
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Trusted <span class="text-sky-400">Global Technology Partners</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">
-            Collaborating with industry leaders to deliver cloud &amp; enterprise excellence.
-          </p>
-        </div>
-
-        <!-- 4 Global Tech Partners (2x2 on small mobile, 4-col on desktop) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <div class="ios-glass-card rounded-2xl p-5 sm:p-6 text-center">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-xl bg-red-500/15 border border-red-400/30 flex items-center justify-center font-extrabold text-red-400 text-base sm:text-lg mb-3">O</div>
-            <div class="text-sm sm:text-base font-bold text-white">Oracle</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Gold Level Partner</div>
-          </div>
-          <div class="ios-glass-card rounded-2xl p-5 sm:p-6 text-center">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center font-extrabold text-amber-400 text-sm sm:text-base mb-3">{ }</div>
-            <div class="text-sm sm:text-base font-bold text-white">CodingBoss</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Tech Partner</div>
-          </div>
-          <div class="ios-glass-card rounded-2xl p-5 sm:p-6 text-center">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center font-extrabold text-orange-400 text-xs sm:text-sm mb-3">AWS</div>
-            <div class="text-sm sm:text-base font-bold text-white">AWS Partner</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Advanced Partner</div>
-          </div>
-          <div class="ios-glass-card rounded-2xl p-5 sm:p-6 text-center">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center font-extrabold text-sky-400 text-base sm:text-lg mb-3">A</div>
-            <div class="text-sm sm:text-base font-bold text-white">Microsoft Azure</div>
-            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Cloud Provider</div>
-          </div>
-        </div>
-
-        <!-- Industry Partners & Clients Badges -->
-        <div>
-          <div class="text-center text-xs font-bold uppercase tracking-widest text-sky-400 mb-5 sm:mb-6">
-            Trusted By Industry Partners &amp; Clients
-          </div>
-          <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-3.5">
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">M</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">MSR Enterprises</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">K</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Kovais Beauty</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">S</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Shine Solutions</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">K</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Kaykar Logistics</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">S</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Spoken Hindi Academy</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">C</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Coding Boss</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">R</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Ruby Wellness</span>
-            </div>
-            <div class="ios-glass-card rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="w-9 h-9 rounded-xl btn-cobalt flex items-center justify-center font-bold text-xs text-white shrink-0">T</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-200">Texi Mobility</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. TRUSTED BY PROFESSIONALS (TESTIMONIALS) -->
-    <section class="py-16 sm:py-20 border-b border-sky-400/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Trusted by <span class="text-sky-400">Professionals</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">
-            See what our clients say about working with us.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <div class="ios-glass-card rounded-3xl p-6">
-            <div class="font-bold text-white">S. Prakash</div>
-            <div class="text-xs text-sky-400 mb-3">CTO, Shine</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;Their approach was practical and business-focused, helping us achieve measurable results.&rdquo;</p>
-          </div>
-          <div class="ios-glass-card rounded-3xl p-6">
-            <div class="font-bold text-white">A. Nandhini</div>
-            <div class="text-xs text-sky-400 mb-3">Founder, Texi</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;A reliable partner who delivered high-quality work while respecting timelines.&rdquo;</p>
-          </div>
-          <div class="ios-glass-card rounded-3xl p-6">
-            <div class="font-bold text-white">R. Mahesh</div>
-            <div class="text-xs text-sky-400 mb-3">Operations Manager, MSR</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;The team demonstrated a strong understanding of our requirements and delivered with precision and professionalism.&rdquo;</p>
-          </div>
-          <div class="ios-glass-card rounded-3xl p-6">
-            <div class="font-bold text-white">L. Priya</div>
-            <div class="text-xs text-sky-400 mb-3">Startup Founder</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;High-quality execution with transparency and clear communication throughout.&rdquo;</p>
-          </div>
-          <div class="ios-glass-card rounded-3xl p-6 border-sky-400/35">
-            <div class="font-bold text-white">V. Suresh</div>
-            <div class="text-xs text-sky-400 mb-3">Project Manager</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;Consistent delivery and excellent coordination made the collaboration smooth and effective.&rdquo;</p>
-          </div>
-          <div class="ios-glass-card rounded-3xl p-6">
-            <div class="font-bold text-white">P. Kavitha</div>
-            <div class="text-xs text-sky-400 mb-3">Business Head</div>
-            <p class="text-sm text-slate-300 leading-relaxed">&ldquo;Their post-delivery support and attention to detail were highly appreciated.&rdquo;</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. FREQUENTLY ASKED QUESTIONS (FAQ) -->
-    <section class="py-16 sm:py-20 border-b border-sky-400/10">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <div class="text-center mb-10 sm:mb-12">
-          <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">FAQ</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Frequently Asked <span class="text-sky-400">Questions</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">
-            Find answers to common questions about our services and engineering workflow.
-          </p>
-        </div>
-
-        <div id="faqList" class="space-y-3 sm:space-y-3.5">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. BRANCHES & CONTACT ("LET'S BUILD SOMETHING AMAZING TOGETHER") -->
-    <section id="contact" class="py-16 sm:py-20 lg:py-28 pb-28 sm:pb-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <span class="inline-block px-4 py-1.5 rounded-full ios-pill text-xs font-semibold uppercase mb-4">
-            Branches &amp; Contact
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
-            Let&rsquo;s Build Something <span class="text-sky-400">Amazing Together</span>
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2">
-            Ready to transform your ideas into reality? Send an inquiry or visit our regional engineering hubs.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-          <!-- Left: Send an Inquiry Form -->
-          <div class="lg:col-span-6 ios-glass rounded-3xl p-5 sm:p-8">
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Send an Inquiry</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mb-5 sm:mb-6">
-              Tell us about your project or product demo requirement.
-            </p>
-
-            <form id="inquiryForm" class="space-y-3.5 sm:space-y-4">
-              <div>
-                <input type="text" id="inqName" required placeholder="Full Name *"
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#071126]/90 border border-sky-400/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-colors" />
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <input type="email" id="inqEmail" required placeholder="Email Address *"
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#071126]/90 border border-sky-400/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-colors" />
-                <input type="tel" id="inqPhone" placeholder="Phone Number"
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#071126]/90 border border-sky-400/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-colors" />
-              </div>
-              <div>
-                <select id="inqService"
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#071126]/90 border border-sky-400/20 text-sm text-white focus:outline-none focus:border-sky-400 transition-colors">
-                  <option value="Web Development">Service: Web Development</option>
-                  <option value="Mobile Apps">Service: Mobile Apps (Android &amp; iOS)</option>
-                  <option value="IoT Solutions">Service: IoT Solutions</option>
-                  <option value="AI Automation">Service: AI Automation &amp; Agents</option>
-                  <option value="Backend & DevOps">Service: Backend &amp; DevOps</option>
-                  <option value="Product Demo">Product Demo (SkillPulse / Enterprise SaaS)</option>
-                </select>
-              </div>
-              <div>
-                <textarea id="inqDetails" rows="4" required placeholder="Project details, timeline, or questions..."
-                  class="w-full px-4 py-3.5 rounded-xl bg-[#071126]/90 border border-sky-400/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
-              </div>
-              <button type="submit" class="w-full btn-cobalt py-3.5 px-6 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2">
-                <span>Submit Inquiry</span>
-                <span>&rarr;</span>
-              </button>
-            </form>
-
-            <!-- Confirmation Message Box (No alert()) -->
-            <div id="inquiryFeedback" class="hidden mt-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm">
-              Thank you! Your inquiry has been received by Thiran360AI. Our engineering architect will contact you within 4 business hours.
-            </div>
-          </div>
-
-          <!-- Right: Our Branches Interactive Switcher & Map -->
-          <div class="lg:col-span-6 ios-glass rounded-3xl p-5 sm:p-8">
-            <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Our Branches</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mb-4 sm:mb-5">
-              Select a branch to view our office location:
-            </p>
-
-            <!-- Branch Switcher Pills -->
-            <div id="branchTabs" class="flex flex-wrap gap-2 sm:gap-2.5 mb-4 sm:mb-5">
-              <button data-branch="gobi" class="branch-btn px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold btn-cobalt text-white flex items-center gap-1.5">
-                <span>&#128205;</span> Gobichettipalayam
-              </button>
-              <button data-branch="chennai" class="branch-btn px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071126]/90 border border-sky-400/20 text-slate-300 hover:border-sky-400/40 flex items-center gap-1.5">
-                <span>&#128205;</span> Chennai
-              </button>
-              <button data-branch="bengaluru" class="branch-btn px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071126]/90 border border-sky-400/20 text-slate-300 hover:border-sky-400/40 flex items-center gap-1.5">
-                <span>&#128205;</span> Bengaluru
-              </button>
-            </div>
-
-            <!-- Selected Branch Address Box -->
-            <div class="rounded-2xl bg-[#071126]/90 border border-sky-400/20 p-4 mb-4 sm:mb-5">
-              <div id="branchRole" class="text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                Global Headquarters
-              </div>
-              <div id="branchAddress" class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
-                Gobichettipalayam, Erode District, Tamil Nadu 638452
-              </div>
-            </div>
-
-            <!-- Embedded Live Map Frame -->
-            <div class="relative rounded-2xl overflow-hidden border border-sky-400/25 h-56 sm:h-64 bg-[#071126]">
-              <iframe
-                id="branchMapFrame"
-                title="Thiran360AI Branch Location Map"
-                class="w-full h-full border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=77.4150%2C11.4350%2C77.4650%2C11.4750&layer=mapnik&marker=11.4547%2C77.4422">
-              </iframe>
-              <a id="openMapsLink" href="https://maps.google.com/?q=Gobichettipalayam,Tamil+Nadu+638452" target="_blank" rel="noopener noreferrer"
-                class="absolute top-3 left-3 px-3 sm:px-3.5 py-1.5 rounded-xl bg-[#040914]/90 backdrop-blur-md border border-sky-400/30 text-[11px] sm:text-xs font-semibold text-sky-300 hover:text-white shadow-lg">
-                Open in Maps &#8599;
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-sky-400/10 bg-[#040914] py-8 sm:py-10 pb-24 sm:pb-10 relative z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
-      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
-        <a href="#home" class="inline-flex items-center gap-2.5 group">
-          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0F244A] to-[#071126] border border-sky-400/35 flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(14,165,233,0.4)]">
-            <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M29.2 13.4A12 12 0 1 0 30 18" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M18 11L19.5 16.5L25 18L19.5 19.5L18 25L16.5 19.5L11 18L16.5 16.5L18 11Z" fill="#E0F2FE" />
-              <circle cx="29.4" cy="13.2" r="2.1" fill="#38BDF8" />
-            </svg>
-          </span>
-          <span class="inline-flex items-center text-base font-extrabold tracking-tight whitespace-nowrap">
-            <span class="text-white">Thiran</span><span class="bg-gradient-to-r from-sky-400 to-blue-400 bg-clip-text text-transparent">360</span><span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/30">AI</span>
-          </span>
-        </a>
-        <span>&copy; 2026. All rights reserved.</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-        <a href="#services" class="hover:text-sky-400">Services</a>
-        <a href="#products" class="hover:text-sky-400">Products</a>
-        <a href="#about" class="hover:text-sky-400">About</a>
-        <a href="#contact" class="hover:text-sky-400">Contact</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 10. FLOATING BOTTOM-RIGHT AI HELPER PILL & VIEWPORT-SAFE CHAT DRAWER -->
-  <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end max-w-[calc(100vw-2rem)]">
-    <!-- Chat Drawer -->
-    <div id="aiChatDrawer" class="hidden mb-3 w-full sm:w-96 ios-glass rounded-3xl overflow-hidden shadow-2xl border border-sky-400/30">
-      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600/30 to-sky-500/20 border-b border-sky-400/20 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
-          <div>
-            <div class="text-sm font-bold text-white">Thiran360AI Helper</div>
-            <div class="text-[11px] text-sky-300">Instant Project &amp; Stack Assistant</div>
-          </div>
-        </div>
-        <button id="closeChatBtn" aria-label="Close AI Helper" class="text-slate-300 hover:text-white p-1.5 rounded-lg">
-          &#10005;
-        </button>
-      </div>
-
-      <div id="chatMessages" class="p-3.5 sm:p-4 h-52 sm:h-60 overflow-y-auto space-y-3 text-xs sm:text-sm">
-        <div class="p-3 rounded-2xl rounded-tl-sm bg-[#0A1730] border border-sky-400/15 text-slate-200">
-          Vanakkam! Welcome to <strong>Thiran360AI</strong>. Ask me about project timelines, pricing, SkillPulse LMS, or our branches!
-        </div>
-      </div>
-
-      <!-- Quick Prompts -->
-      <div class="px-3.5 sm:px-4 pb-2 flex flex-wrap gap-1.5">
-        <button class="quick-q px-2.5 py-1 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-400/20 hover:bg-sky-500/25">MVP Timeline?</button>
-        <button class="quick-q px-2.5 py-1 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-400/20 hover:bg-sky-500/25">SkillPulse LMS?</button>
-        <button class="quick-q px-2.5 py-1 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-400/20 hover:bg-sky-500/25">Branch Locations?</button>
-      </div>
-
-      <form id="chatForm" class="p-3 border-t border-sky-400/15 flex gap-2">
-        <input id="chatInput" type="text" placeholder="Ask Thiran360AI..."
-          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#071126] border border-sky-400/20 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
-        <button type="submit" class="btn-cobalt px-4 py-2.5 rounded-xl text-xs font-semibold text-white shrink-0">Send</button>
-      </form>
-    </div>
-
-    <!-- Floating Pill Button -->
-    <button id="aiHelperToggle" class="btn-cobalt px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-white flex items-center gap-2 shadow-2xl">
-      <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white animate-pulse"></span>
-      <span>AI Helper</span>
-    </button>
-  </div>
-
-  <!-- INTERACTIVE APPLICATION SCRIPT -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Interactive Scope Estimator Data & Logic
-      const scopeData = {
-        web: {
-          label: 'Web App',
-          timeline: '4 – 6 Weeks',
-          budget: '₹1.2L – ₹2.8L',
-          squad: '4 Specialists (UI/UX, React, Node, QA)',
-          stack: ['React 19', 'Next.js', 'PostgreSQL', 'AWS Cloud'],
-        },
-        mobile: {
-          label: 'Mobile App',
-          timeline: '6 – 8 Weeks',
-          budget: '₹1.8L – ₹3.5L',
-          squad: '5 Specialists (iOS/Android, Flutter, API, QA)',
-          stack: ['React Native', 'Flutter', 'Firebase', 'GraphQL'],
-        },
-        iot: {
-          label: 'IoT System',
-          timeline: '8 – 12 Weeks',
-          budget: '₹2.5L – ₹5.0L',
-          squad: '5 Specialists (Embedded, MQTT, Cloud, Dashboard)',
-          stack: ['ESP32 / ARM', 'MQTT Broker', 'TimescaleDB', 'React IoT'],
-        },
-        ai: {
-          label: 'AI Bot',
-          timeline: '3 – 5 Weeks',
-          budget: '₹1.0L – ₹2.4L',
-          squad: '3 Specialists (LLM Engineer, Python, Full-Stack)',
-          stack: ['Python', 'LangChain', 'Vector DB', 'FastAPI'],
-        },
-      };
-
-      let currentScopeKey = 'web';
-      const scopeBtns = document.querySelectorAll('.scope-btn');
-      const estTimeline = document.getElementById('estTimeline');
-      const estBudget = document.getElementById('estBudget');
-      const estSquad = document.getElementById('estSquad');
-      const estStack = document.getElementById('estStack');
-      const lockEstimateLabel = document.getElementById('lockEstimateLabel');
-      const lockEstimateBtn = document.getElementById('lockEstimateBtn');
-
-      scopeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentScopeKey = btn.dataset.scope;
-          const data = scopeData[currentScopeKey];
-
-          scopeBtns.forEach((b) => {
-            b.className = 'scope-btn py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 bg-[#0A162E]/90 border border-sky-400/15 hover:border-sky-400/40 transition-all';
-          });
-          btn.className = 'scope-btn active-scope py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white btn-cobalt transition-all';
-
-          estTimeline.textContent = data.timeline;
-          estBudget.textContent = data.budget;
-          estSquad.textContent = data.squad;
-          lockEstimateLabel.textContent = `Lock This ${data.label} Estimate`;
-
-          estStack.innerHTML = data.stack
-            .map((tech) => `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">${tech}</span>`)
-            .join('');
-        });
-      });
-
-      lockEstimateBtn.addEventListener('click', () => {
-        const data = scopeData[currentScopeKey];
-        const contactSection = document.getElementById('contact');
-        const inqDetails = document.getElementById('inqDetails');
-        inqDetails.value = `Locked Scope Estimate: ${data.label} | Timeline: ${data.timeline} | Est. Budget: ${data.budget} | Stack: ${data.stack.join(', ')}`;
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // 3. Comprehensive Technology Solutions (Interactive Split Panel)
-      const services = [
-        {
-          id: 'web',
-          title: 'Web Development',
-          subtitle: 'Full-Stack Web',
-          desc: 'High-performance SaaS dashboards, corporate portals, and scalable e-commerce architectures built for speed and conversion.',
-          deliverables: [
-            'Responsive React / Next.js UI',
-            'Role-Based Auth & Admin Portal',
-            'SEO & Core Web Vitals Optimization',
-            'Automated Cloud CI/CD',
-          ],
-          stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>`,
-        },
-        {
-          id: 'mobile',
-          title: 'Mobile Apps',
-          subtitle: 'Android & iOS',
-          desc: 'Native-feel cross-platform mobile applications with offline sync, push notifications, and fluid 60fps iOS/Android gestures.',
-          deliverables: [
-            'iOS App Store & Play Store Launch',
-            'Biometric Auth & Payment Gateways',
-            'Real-Time Live Tracking & Sockets',
-            'Offline-First Local Caching',
-          ],
-          stack: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
-        },
-        {
-          id: 'iot',
-          title: 'IoT Solutions',
-          subtitle: 'Smart Hardware + Cloud',
-          desc: 'Smart telemetry ecosystems including GPS fleet tracking, home automation, and industrial PLC sensor monitoring.',
-          deliverables: [
-            'Real-Time Sensor Telemetry',
-            'Edge Firmware & OTA Updates',
-            'Predictive Alerting Rules Engine',
-            'Web & Mobile Control Center',
-          ],
-          stack: ['MQTT', 'ESP32', 'AWS IoT Core', 'Node-RED', 'InfluxDB'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>`,
-        },
-        {
-          id: 'devops',
-          title: 'Backend & DevOps',
-          subtitle: 'Cloud Infrastructure',
-          desc: 'High-availability microservices, zero-downtime Kubernetes deployments, and hardened database architectures.',
-          deliverables: [
-            'Auto-Scaling Cloud Clusters',
-            'REST & GraphQL API Gateways',
-            'Automated Backups & Disaster Recovery',
-            '24/7 Prometheus & Grafana Logs',
-          ],
-          stack: ['Docker', 'Kubernetes', 'AWS', 'Azure', 'Redis'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
-        },
-        {
-          id: 'marketing',
-          title: 'Digital Marketing',
-          subtitle: 'Growth & Performance',
-          desc: 'Data-driven SEO, conversion funnel engineering, and targeted performance campaigns that scale qualified B2B/B2C leads.',
-          deliverables: [
-            'Technical SEO & Schema Markup',
-            'Performance Ads & Retargeting',
-            'Conversion Rate Optimization (CRO)',
-            'Analytics & Attribution Dashboards',
-          ],
-          stack: ['GA4', 'Search Console', 'Meta Ads', 'Google Ads', 'HubSpot'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>`,
-        },
-        {
-          id: 'ai',
-          title: 'AI Automation',
-          subtitle: 'Enterprise Intelligence',
-          desc: 'Custom RAG knowledge assistants, automated document workflows, and predictive ML models integrated into your daily operations.',
-          deliverables: [
-            'Custom Enterprise AI Copilots',
-            'OCR & Invoice Workflow Automation',
-            'Voice & WhatsApp AI Agents',
-            'Private VPC Model Deployment',
-          ],
-          stack: ['Python', 'OpenAI / Gemini', 'LangChain', 'Pinecone', 'FastAPI'],
-          icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v2h2a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h2V6a4 4 0 014-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>`,
-        },
-      ];
-
-      const serviceMenu = document.getElementById('serviceMenu');
-      const srvIconBox = document.getElementById('srvIconBox');
-      const srvBadge = document.getElementById('srvBadge');
-      const srvTitle = document.getElementById('srvTitle');
-      const srvDesc = document.getElementById('srvDesc');
-      const srvDeliverables = document.getElementById('srvDeliverables');
-      const srvStack = document.getElementById('srvStack');
-      const startServiceLabel = document.getElementById('startServiceLabel');
-      const startServiceProjectBtn = document.getElementById('startServiceProjectBtn');
-      let selectedService = services[0];
-
-      function renderServiceDetail(srv) {
-        selectedService = srv;
-        srvIconBox.innerHTML = srv.icon;
-        srvBadge.textContent = srv.subtitle;
-        srvTitle.textContent = srv.title;
-        srvDesc.textContent = srv.desc;
-        startServiceLabel.textContent = `Start ${srv.title} Project`;
-
-        srvDeliverables.innerHTML = srv.deliverables
-          .map(
-            (item) => `
-            <div class="rounded-xl bg-[#071126]/90 border border-sky-400/15 px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 flex items-center gap-2">
-              <span class="text-sky-400 font-bold">&#10003;</span>
-              <span>${item}</span>
-            </div>`
-          )
-          .join('');
-
-        srvStack.innerHTML = srv.stack
-          .map(
-            (tech) => `
-            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-blue-500/15 text-sky-300 border border-sky-400/20">${tech}</span>`
-          )
-          .join('');
-
-        document.querySelectorAll('.srv-menu-btn').forEach((btn) => {
-          const isSelected = btn.dataset.id === srv.id;
-          btn.className = isSelected
-            ? 'srv-menu-btn shrink-0 lg:shrink snap-start min-w-[215px] sm:min-w-[240px] lg:min-w-0 lg:w-full text-left p-3.5 sm:p-4 rounded-2xl bg-[#0D1F42]/95 border border-sky-400/60 shadow-lg flex items-center justify-between gap-3 transition-all'
-            : 'srv-menu-btn shrink-0 lg:shrink snap-start min-w-[215px] sm:min-w-[240px] lg:min-w-0 lg:w-full text-left p-3.5 sm:p-4 rounded-2xl ios-glass-card flex items-center justify-between gap-3 transition-all';
-        });
-      }
-
-      serviceMenu.innerHTML = services
-        .map(
-          (srv) => `
-          <button data-id="${srv.id}" class="srv-menu-btn shrink-0 lg:shrink snap-start min-w-[215px] sm:min-w-[240px] lg:min-w-0 lg:w-full text-left p-3.5 sm:p-4 rounded-2xl ios-glass-card flex items-center justify-between gap-3 transition-all">
-            <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0">
-                ${srv.icon}
-              </div>
-              <div class="truncate">
-                <div class="text-xs sm:text-base font-bold text-white truncate">${srv.title}</div>
-                <div class="text-[11px] sm:text-xs text-sky-400/90 truncate">${srv.subtitle}</div>
-              </div>
-            </div>
-            <span class="text-sky-400 text-sm shrink-0">&rarr;</span>
-          </button>`
-        )
-        .join('');
-
-      document.querySelectorAll('.srv-menu-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const found = services.find((s) => s.id === btn.dataset.id);
-          if (found) renderServiceDetail(found);
-        });
-      });
-      renderServiceDetail(services[0]);
-
-      startServiceProjectBtn.addEventListener('click', () => {
-        const inqService = document.getElementById('inqService');
-        const options = Array.from(inqService.options);
-        const match = options.find((opt) => opt.value.toLowerCase().includes(selectedService.title.toLowerCase()));
-        if (match) inqService.value = match.value;
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // 4. Ready-to-Deploy Enterprise Platforms (Products)
-      const products = [
-        {
-          category: 'EdTech',
-          name: 'SkillPulse LMS',
-          tagline: 'AI-Proctored Coding Labs & Campus Placement Suite',
-          desc: 'Empower institutions and academies with auto-graded coding tests, live batches, and student readiness scores.',
-          features: ['In-Browser IDE', 'AI Proctoring', 'Placement Analytics'],
-          price: '₹7,999 / mo',
-        },
-        {
-          category: 'AI Suite',
-          name: 'ThiranDesk AI Copilot',
-          tagline: 'Omnichannel Support & WhatsApp Automation Engine',
-          desc: 'Resolve 75% of customer queries automatically using RAG-trained enterprise knowledge bots across web and WhatsApp.',
-          features: ['Multi-Language NLP', 'CRM Auto-Sync', 'Human Handoff'],
-          price: '₹9,499 / mo',
-        },
-        {
-          category: 'SaaS ERP',
-          name: 'FleetPulse ERP',
-          tagline: 'End-to-End Logistics, Billing & Inventory Cloud',
-          desc: 'Streamline dispatch, GST e-invoicing, warehouse stock, and vendor settlements in a unified real-time dashboard.',
-          features: ['GST E-Invoicing', 'Route Optimization', 'Role-Based Audit'],
-          price: '₹11,999 / mo',
-        },
-        {
-          category: 'IoT Cloud',
-          name: 'SenseGrid IoT Hub',
-          tagline: 'Industrial Telemetry & Smart Energy Monitoring',
-          desc: 'Connect thousands of field sensors with sub-second MQTT telemetry, anomaly alerts, and automated relay controls.',
-          features: ['Live Telemetry', 'Predictive Alerts', 'Mobile Control App'],
-          price: '₹8,500 / mo',
-        },
-      ];
-
-      const productGrid = document.getElementById('productGrid');
-      const prodTabs = document.querySelectorAll('.prod-tab');
-
-      function renderProducts(filterCat) {
-        const filtered = filterCat === 'All' ? products : products.filter((p) => p.category === filterCat);
-        productGrid.innerHTML = filtered
-          .map(
-            (prod) => `
-            <div class="ios-glass rounded-3xl p-5 sm:p-7 flex flex-col justify-between hover:border-sky-400/45 transition-all">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/25 mb-3.5 sm:mb-4">
-                  ${prod.category}
-                </span>
-                <h3 class="text-lg sm:text-xl font-bold text-white">${prod.name}</h3>
-                <div class="text-xs font-semibold text-sky-400 mt-1 mb-3">${prod.tagline}</div>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 sm:mb-5">${prod.desc}</p>
-                <ul class="space-y-2 text-xs text-slate-300 mb-5 sm:mb-6">
-                  ${prod.features.map((f) => `<li class="flex items-center gap-2"><span class="text-sky-400">&#10022;</span><span>${f}</span></li>`).join('')}
-                </ul>
-              </div>
-              <div class="pt-4 sm:pt-5 border-t border-sky-400/15 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-base font-extrabold text-sky-400">${prod.price}</span>
-                <button onclick="requestProductDemo('${prod.name}')" class="btn-cobalt px-4 py-2.5 rounded-xl text-xs font-semibold text-white">
-                  Request Demo
-                </button>
-              </div>
-            </div>`
-          )
-          .join('');
-      }
-
-      window.requestProductDemo = function (productName) {
-        document.getElementById('inqService').value = 'Product Demo';
-        document.getElementById('inqDetails').value = `Requesting a live product demo for ${productName}.`;
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      };
-
-      prodTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          prodTabs.forEach((t) => {
-            t.className = 'prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ios-glass-card text-slate-300';
-          });
-          tab.className = 'prod-tab shrink-0 px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold btn-cobalt text-white';
-          renderProducts(tab.dataset.cat);
-        });
-      });
-      renderProducts('All');
-
-      // 5. FAQ Accordion Logic
-      const faqs = [
-        {
-          q: 'What core technology services does Thiran360AI provide?',
-          a: 'We specialize in Full-Stack Web Applications, Cross-Platform Mobile Apps (iOS & Android), Smart IoT Ecosystems, Cloud DevOps, Digital Marketing, and Custom Enterprise AI Automation.',
-        },
-        {
-          q: 'How fast can we launch an MVP or SaaS product?',
-          a: 'Most MVP web and AI automation products launch within 4 to 6 weeks using our modular React, Next.js, and cloud-native starter architectures.',
-        },
-        {
-          q: 'Do you offer post-launch maintenance and SLA support?',
-          a: 'Yes! Every deployment includes dedicated post-launch warranty, 24/7 uptime monitoring, security patching, and flexible monthly SLA retainers.',
-        },
-        {
-          q: 'What technologies do you specialize in?',
-          a: 'Our core stack includes React 19, Next.js, TypeScript, Node.js, Python, Flutter, React Native, PostgreSQL, AWS, Microsoft Azure, and LLM/RAG AI pipelines.',
-        },
-        {
-          q: 'How do you ensure project quality?',
-          a: 'We follow sprint-based agile milestones, automated end-to-end testing, peer code reviews, and weekly staging demos so you have full visibility at every stage.',
-        },
-        {
-          q: 'Can we schedule an in-person consultation at your branches?',
-          a: 'Absolutely! You can meet our teams in Gobichettipalayam, Chennai, or Bengaluru, or book a live virtual architecture session.',
-        },
-      ];
-
-      const faqList = document.getElementById('faqList');
-      faqList.innerHTML = faqs
-        .map(
-          (item, idx) => `
-          <div class="ios-glass-card rounded-2xl overflow-hidden">
-            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4" data-idx="${idx}">
-              <span class="text-sm sm:text-base font-semibold text-white">${item.q}</span>
-              <span class="faq-icon text-sky-400 text-xl font-bold transition-transform">${idx === faqs.length - 1 ? '&minus;' : '+'}</span>
-            </button>
-            <div class="faq-body px-6 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed ${idx === faqs.length - 1 ? '' : 'hidden'}">
-              ${item.a}
-            </div>
-          </div>`
-        )
-        .join('');
-
-      document.querySelectorAll('.faq-toggle').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const body = btn.nextElementSibling;
-          const icon = btn.querySelector('.faq-icon');
-          const isHidden = body.classList.contains('hidden');
-          body.classList.toggle('hidden');
-          icon.innerHTML = isHidden ? '&minus;' : '+';
-        });
-      });
-
-      // 6. Branches Switcher & Live Map Update
-      const branches = {
-        gobi: {
-          role: 'Global Headquarters',
-          address: 'Gobichettipalayam, Erode District, Tamil Nadu 638452',
-          mapSrc: 'https://www.openstreetmap.org/export/embed.html?bbox=77.4150%2C11.4350%2C77.4650%2C11.4750&layer=mapnik&marker=11.4547%2C77.4422',
-          extUrl: 'https://maps.google.com/?q=Gobichettipalayam,Tamil+Nadu+638452',
-        },
-        chennai: {
-          role: 'Regional Engineering Hub',
-          address: 'OMR IT Corridor, Perungudi, Chennai, Tamil Nadu 600096',
-          mapSrc: 'https://www.openstreetmap.org/export/embed.html?bbox=80.2250%2C12.9450%2C80.2650%2C12.9800&layer=mapnik&marker=12.9654%2C80.2461',
-          extUrl: 'https://maps.google.com/?q=Perungudi,Chennai,Tamil+Nadu',
-        },
-        bengaluru: {
-          role: 'AI & Enterprise Delivery Center',
-          address: 'HSR Layout Sector 2, Bengaluru, Karnataka 560102',
-          mapSrc: 'https://www.openstreetmap.org/export/embed.html?bbox=77.6250%2C12.9000%2C77.6650%2C12.9300&layer=mapnik&marker=12.9121%2C77.6446',
-          extUrl: 'https://maps.google.com/?q=HSR+Layout,Bengaluru,Karnataka',
-        },
-      };
-
-      const branchRole = document.getElementById('branchRole');
-      const branchAddress = document.getElementById('branchAddress');
-      const branchMapFrame = document.getElementById('branchMapFrame');
-      const openMapsLink = document.getElementById('openMapsLink');
-
-      document.querySelectorAll('.branch-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const b = branches[btn.dataset.branch];
-          if (!b) return;
-          document.querySelectorAll('.branch-btn').forEach((item) => {
-            item.className = 'branch-btn px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071126]/90 border border-sky-400/20 text-slate-300 hover:border-sky-400/40 flex items-center gap-1.5';
-          });
-          btn.className = 'branch-btn px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold btn-cobalt text-white flex items-center gap-1.5';
-          branchRole.textContent = b.role;
-          branchAddress.textContent = b.address;
-          branchMapFrame.src = b.mapSrc;
-          openMapsLink.href = b.extUrl;
-        });
-      });
-
-      // 7. Inquiry Form Submission (Inline Confirmation)
-      const inquiryForm = document.getElementById('inquiryForm');
-      const inquiryFeedback = document.getElementById('inquiryFeedback');
-      inquiryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        inquiryFeedback.classList.remove('hidden');
-        inquiryForm.reset();
-      });
-
-      // 8. Floating AI Helper Chat Drawer
-      const aiHelperToggle = document.getElementById('aiHelperToggle');
-      const aiChatDrawer = document.getElementById('aiChatDrawer');
-      const closeChatBtn = document.getElementById('closeChatBtn');
-      const chatForm = document.getElementById('chatForm');
-      const chatInput = document.getElementById('chatInput');
-      const chatMessages = document.getElementById('chatMessages');
-
-      aiHelperToggle.addEventListener('click', () => {
-        aiChatDrawer.classList.toggle('hidden');
-      });
-
-      closeChatBtn.addEventListener('click', () => {
-        aiChatDrawer.classList.add('hidden');
-      });
-
-      function appendChatMessage(text, isUser = false) {
-        const bubble = document.createElement('div');
-        bubble.className = isUser
-          ? 'p-3 rounded-2xl rounded-tr-sm btn-cobalt text-white ml-8'
-          : 'p-3 rounded-2xl rounded-tl-sm bg-[#0A1730] border border-sky-400/15 text-slate-200 mr-6';
-        bubble.textContent = text;
-        chatMessages.appendChild(bubble);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      function getAiReply(q) {
-        const lower = q.toLowerCase();
-        if (lower.includes('timeline') || lower.includes('mvp')) {
-          return 'Web Apps & AI Bots typically take 3–6 weeks, while Mobile Apps take 6–8 weeks. You can test exact numbers in our Hero Scope Estimator!';
-        }
-        if (lower.includes('skillpulse') || lower.includes('lms')) {
-          return 'SkillPulse LMS starts at ₹7,999/mo and includes an In-Browser IDE, AI Proctoring, and Campus Placement Analytics.';
-        }
-        if (lower.includes('branch') || lower.includes('location') || lower.includes('gobi')) {
-          return 'Our Global Headquarters is in Gobichettipalayam (Erode District, TN), with regional offices in Chennai and Bengaluru.';
-        }
-        return 'Our 48+ engineers build Web, Mobile, IoT, and AI solutions. Fill out the Inquiry Form below or lock an estimate to get a custom quote!';
-      }
-
-      chatForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = chatInput.value.trim();
-        if (!text) return;
-        appendChatMessage(text, true);
-        chatInput.value = '';
-        setTimeout(() => appendChatMessage(getAiReply(text), false), 350);
-      });
-
-      document.querySelectorAll('.quick-q').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const text = btn.textContent;
-          appendChatMessage(text, true);
-          setTimeout(() => appendChatMessage(getAiReply(text), false), 300);
-        });
-      });
-
-      // 9. Smooth Scroll Reveal Observer
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    });
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Thiran360AI | AI-Powered Software Powerhouse</title>
+<meta name="claude:search" content="Company website for Thiran360AI, an engineering firm offering web, mobile, IoT and AI automation services. Visitors browse services, SaaS products with a filter, testimonials, FAQ and a branch contact form. Dark navy and cyan design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0b1220;--ink:#eef3fb;--mute:#8e9bb3;--line:#1b2740;--blue:#2f7bff;--cyan:#35c6f4;--card:#0d1526;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}section{padding:104px 0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px;display:block}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:800}h2 em{font-style:normal;color:var(--cyan)}
+.lead{color:var(--mute);max-width:560px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s,background .25s;color:#fff}
+.btn.p{background:linear-gradient(100deg,var(--blue),#1f9fe6)}.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--blue)}
+.btn.g{border-color:var(--line);background:transparent}.btn.g:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px;border-radius:12px;display:block}
+.brand b{font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;letter-spacing:.06em;background:linear-gradient(90deg,#4f8dff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.links{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(13,21,38,.6)}
+.links a{padding:8px 18px;border-radius:999px;font-size:14px;font-weight:500;color:#cfd8ea;transition:background .25s,color .25s}.links a:hover,.links a.on{background:rgba(53,198,244,.12);color:var(--cyan)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:10px;font-size:20px;cursor:pointer}
+/* hero */
+.hero{padding:170px 0 90px;background:radial-gradient(900px 500px at 85% 10%,rgba(47,123,255,.14),transparent 60%)}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:.16em;color:var(--cyan);border:1px solid var(--line);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+h1{font-size:clamp(40px,6vw,74px);line-height:1.04;letter-spacing:-.03em;font-weight:800}h1 em{font-style:normal;background:linear-gradient(90deg,#4f8dff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;max-width:520px;margin:24px 0 32px}.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}.stats div{border-left:2px solid var(--line);padding-left:16px}.stats b{display:block;font-size:30px;font-weight:800}.stats span{color:var(--mute);font-size:13px}
+.est{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+.est h3{font-size:19px}.est .sub{color:var(--mute);font-size:14px;margin:6px 0 20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.seg button{padding:11px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter;cursor:pointer;transition:.25s}.seg button:hover{border-color:var(--cyan)}.seg button.on{background:var(--blue);border-color:var(--blue)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+.kv small{display:block;font-size:11px;letter-spacing:.14em;color:var(--mute)}.kv b{font-size:21px;color:var(--cyan)}.kv b.w2{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}.chips i{font-style:normal;font-size:12px;color:var(--cyan);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.est .btn{width:100%;justify-content:center}
+/* about */
+.about{background:var(--bg2)}
+.ag{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.about h2{margin-bottom:22px}.about p{color:#c3cde0}.about p.m{color:var(--mute);margin-top:14px}
+.ceo{border-left:3px solid var(--cyan);padding:6px 0 6px 28px}.ceo q{display:block;font-size:22px;line-height:1.5;font-style:italic;quotes:"\201C" "\201D"}
+.ceo .who{display:flex;align-items:center;gap:14px;margin-top:22px}.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:800}.who small{display:block;color:var(--cyan);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:72px;border-top:1px solid var(--line)}
+.two>div{padding:40px 40px 0 0}.two>div+div{padding:40px 0 0 40px;border-left:1px solid var(--line)}
+.two h3{font-size:26px;color:var(--cyan);margin-bottom:18px}.two p{margin-bottom:14px;color:#aab6cc;font-size:15px}.two b{color:#fff}
+/* services */
+.sg{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:52px}
+.sl button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);padding:22px 4px;font:600 20px Inter;cursor:pointer;transition:.3s}
+.sl button small{display:block;font-size:13px;font-weight:400;margin-top:2px}.sl button:hover,.sl button.on{color:var(--ink);padding-left:14px}.sl button.on{border-color:var(--cyan)}.sl button.on small{color:var(--cyan)}
+.sd{padding-top:6px}.sd .pill{font-size:12px;color:var(--cyan);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.sd h3{font-size:34px;margin:16px 0 12px}.sd p{color:#b4c0d6;font-size:17px}
+.sd h4{font-size:12px;letter-spacing:.16em;color:var(--cyan);margin:32px 0 12px}
+.sd ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.sd li{color:#d5deee;font-size:15px}.sd li::before{content:"✓ ";color:var(--cyan)}
+.sd .st{display:flex;gap:8px;flex-wrap:wrap}.sd .st i{font-style:normal;font-size:13px;color:#cfd8ea;border-bottom:1px solid var(--cyan);padding:2px 2px}.sd .btn{margin-top:36px}
+.fade{animation:f .45s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+/* products */
+.prod{background:var(--bg2)}.ph{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.fl{display:flex;gap:8px;flex-wrap:wrap}.fl button{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.25s}.fl button:hover{border-color:var(--cyan)}.fl button.on{background:var(--blue);border-color:var(--blue)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}.pc:hover{transform:translateY(-6px);border-color:#2a4d7f}
+.pc .pill{align-self:flex-start;font-size:12px;color:var(--cyan);background:rgba(53,198,244,.1);padding:4px 12px;border-radius:999px}
+.pc h3{font-size:26px;margin:18px 0 4px}.pc .t{color:var(--cyan);font-size:14px;font-weight:500}.pc p{color:#aab6cc;margin:16px 0}.pc ul{list-style:none;padding:0;margin:0 0 26px;color:#d5deee;font-size:14px}.pc li{padding:3px 0}.pc li::before{content:"✦ ";color:var(--cyan)}
+.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px}.pr b{font-size:26px;color:var(--cyan)}.pr small{color:var(--mute);font-size:15px}
+.empty{color:var(--mute);margin-top:44px}
+/* why */
+.wg{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}.wl{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}
+.wl .n{font-family:Orbitron;font-size:14px;color:var(--cyan);letter-spacing:.1em}.wl h3{font-size:22px;margin:8px 0 8px}.wl p{color:var(--mute);font-size:15px}.wl>div{border-top:1px solid var(--line);padding-top:20px}
+/* partners */
+.partners{background:var(--bg2);text-align:center}.big{display:flex;justify-content:center;gap:clamp(28px,6vw,80px);flex-wrap:wrap;margin:52px 0 56px}
+.big div b{display:block;font:800 clamp(22px,3vw,32px) Orbitron;letter-spacing:.04em;color:#dfe7f6;opacity:.85;transition:.3s}.big div:hover b{color:var(--cyan);opacity:1}.big small{color:var(--mute);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.cl{border-top:1px solid var(--line);padding-top:34px}.cl p{font-size:12px;letter-spacing:.2em;color:var(--cyan);margin-bottom:22px}
+.cl div{display:flex;gap:12px 38px;justify-content:center;flex-wrap:wrap;color:#b9c5db;font-weight:500}.cl span{transition:.25s}.cl span:hover{color:#fff}
+/* testimonials */
+.tg{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;margin-top:56px;align-items:start}
+.feat q{display:block;font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:600;letter-spacing:-.01em;quotes:"\201C" "\201D"}
+.feat q::before{content:open-quote;display:block;font:800 80px/0.6 Orbitron;color:var(--cyan);margin-bottom:12px}
+.by{margin-top:24px}.by b{display:block}.by small{color:var(--cyan)}
+.tl>div{padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.3s;opacity:.55}.tl>div:first-child{border-top:1px solid var(--line)}.tl>div:hover,.tl>div.on{opacity:1;padding-left:12px;border-color:#25406a}
+.tl b{font-size:15px}.tl small{color:var(--cyan);margin-left:8px}.tl p{color:var(--mute);font-size:14px;margin-top:4px}
+/* faq */
+.faq{background:var(--bg2)}.fw{max-width:820px;margin:0 auto}.fw .hd{text-align:center;margin-bottom:44px}.fw .lead{margin-inline:auto}
+.q{border-bottom:1px solid var(--line)}.q button{width:100%;display:flex;justify-content:space-between;gap:20px;background:none;border:0;color:var(--ink);padding:24px 0;font:600 18px Inter;text-align:left;cursor:pointer;transition:color .25s}.q button:hover{color:var(--cyan)}
+.q button span{color:var(--cyan);font-size:24px;transition:transform .3s;line-height:1}.q.o button span{transform:rotate(45deg)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.q.o .a{grid-template-rows:1fr}.q .a div{overflow:hidden}.q .a p{color:#aab6cc;padding-bottom:24px}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:52px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;gap:14px}.form h3{font-size:24px}.form .sub{color:var(--mute);margin-top:-8px}
+.form input,.form select,.form textarea{width:100%;background:#0a101d;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font:15px Inter;transition:border-color .25s}.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--cyan)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form textarea{min-height:110px;resize:vertical}.ok{color:var(--cyan);font-size:14px;min-height:20px}
+.br h3{font-size:24px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:none;border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.25s}.tabs button:hover{border-color:var(--cyan)}.tabs button.on{background:var(--blue);border-color:var(--blue)}
+.addr small{color:var(--cyan);letter-spacing:.14em;font-size:12px;font-weight:600}.addr p{font-size:18px;font-weight:600;margin:4px 0 18px}
+.map{height:290px;border-radius:18px;border:1px solid var(--line);overflow:hidden;position:relative;background:#0a101d}.map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}.map a{position:absolute;top:12px;left:12px;background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* ai helper */
+.ai{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60}
+.ai>button{background:linear-gradient(100deg,var(--blue),#1f9fe6);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:600 15px Inter;cursor:pointer;box-shadow:0 10px 24px -10px var(--blue);transition:transform .25s}.ai>button:hover{transform:translateY(-2px)}
+.ap{display:none;position:absolute;right:0;bottom:60px;width:min(330px,calc(100vw - 40px));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.ap.o{display:block;animation:f .3s}.ap p{color:#c3cde0;font-size:14px;margin-bottom:12px}.ap button{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:10px;margin-top:8px;font:13px Inter;cursor:pointer}.ap button:hover{border-color:var(--cyan)}
+@media(max-width:900px){section{padding:76px 0}.hg,.ag,.sg,.wg,.tg,.cg{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.two>div,.two>div+div{padding:32px 0 0;border-left:0}
+.burger{display:block}.links{display:none;position:absolute;top:76px;left:16px;right:16px;flex-direction:column;border-radius:20px;background:var(--bg2);padding:10px}.links.o{display:flex}.nav .btn.nb{display:none}.brand b{font-size:18px}.wl{grid-template-columns:1fr}.sd ul,.r2{grid-template-columns:1fr}.hero{padding-top:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.nav{height:96px}
+.brand{gap:18px}.brand img{width:58px;height:auto;border-radius:0;display:block}
+.brand b{font-family:Orbitron,sans-serif;font-weight:700;font-size:30px;letter-spacing:.05em;background:linear-gradient(90deg,#2b7bff 0%,#1fa6e8 45%,#17c4c4 75%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;text-shadow:none}
+.links{gap:10px;padding:10px 22px;border:1px solid #1a2c4d;background:#0a1429}
+.links a{padding:10px 18px;font-size:18px;font-weight:500;color:#c4cfe4;position:relative}
+.links a:hover,.links a.on{background:none;color:#fff}
+.links a::after{content:"";position:absolute;left:18px;right:18px;bottom:4px;height:2px;border-radius:2px;background:var(--cyan);transform:scaleX(0);transition:transform .3s}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.btn.nb{padding:15px 30px;font-size:18px;font-weight:700;box-shadow:0 8px 28px -8px rgba(47,123,255,.7)}
+@media(max-width:1100px){.brand b{font-size:22px}.links a{padding:10px 12px;font-size:16px}.links{padding:8px 14px}.btn.nb{padding:12px 22px;font-size:16px}}
+@media(max-width:900px){.nav{height:80px}.brand img{width:48px}.brand b{font-size:19px}.links{top:80px;padding:10px;gap:2px}.links a{font-size:17px}.links a::after{display:none}.links a:hover,.links a.on{background:rgba(53,198,244,.1)}.nav .btn.nb{display:none}}
+@media(max-width:380px){.brand b{font-size:16px}.brand{gap:10px}}
+
+.w{max-width:1320px}.map svg{width:100%;height:100%;display:block}
+.lv{font-size:12px;color:var(--cyan);border:1px solid var(--line);background:rgba(53,198,244,.08);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.btn{white-space:nowrap}
+.brand img{width:56px;height:56px;border-radius:16px;box-shadow:0 0 18px -4px rgba(53,198,244,.5)}
+.brand b{font-size:clamp(18px,1.9vw,26px)}
+.links{gap:4px;padding:8px 14px}.links a{font-size:16px;padding:10px 16px}
+.btn.nb{padding:13px 26px;font-size:16px}
+h1{font-size:clamp(40px,5.4vw,72px)}.hero{padding-top:190px}
+@media(min-width:901px){.nav{display:grid;grid-template-columns:1fr auto 1fr}.nav .brand{justify-self:start}.nav .nb{justify-self:end}}
+@media(max-width:1100px){.brand b{font-size:19px}.links a{padding:9px 11px;font-size:15px}.btn.nb{padding:11px 18px;font-size:15px}.brand img{width:48px;height:48px}}
+@media(max-width:900px){.nav{display:flex}.brand img{width:44px;height:44px}.hero{padding-top:130px}}
+</style></head><body>
+<div id="navbar-root"></div>
+
+<section class="hero" id="home"><div class="w hg"><div class="rv">
+<span class="tag">✦ AI-POWERED SOFTWARE POWERHOUSE</span>
+<h1>Transform Ideas Into <em>Digital Reality</em></h1>
+<p class="lead">Enterprise web applications, cross-platform mobile apps, IoT ecosystems, and custom AI automation engineered for modern businesses.</p>
+<div class="cta"><a class="btn p" href="#products">Explore Products <span class="ar">→</span></a><a class="btn g" href="#estimator">Estimate Your Project</a></div>
+<div class="stats"><div><b>60+</b><span>Projects</span></div><div><b>40+</b><span>Partners</span></div><div><b>48+</b><span>Engineers</span></div><div><b>5+ Yrs</b><span>Experience</span></div></div></div>
+<div class="est rv" id="estimator"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>Interactive Scope Estimator</h3><span class="lv">● Live Calculator</span></div><p class="sub">Choose your solution type to preview estimated timeline, budget, and stack:</p>
+<div class="seg" id="seg"></div><div class="kv"><div><small>EST. TIMELINE</small><b id="et"></b></div><div><small>EST. INVESTMENT</small><b class="w2" id="ei"></b></div></div>
+<small style="color:var(--mute);letter-spacing:.14em;font-size:11px">DEDICATED SQUAD</small><p id="es" style="font-weight:600;margin-top:2px"></p><div class="chips" id="ec"></div>
+<a class="btn p" id="eb" href="#contact"></a></div></div></section>
+
+<section class="about" id="about"><div class="w"><div class="ag"><div class="rv"><span class="eyebrow">About Thiran360AI</span>
+<h2>Where Talent (Thiran) Meets <em>360° AI Engineering</em></h2><p style="margin-top:22px"><b style="color:#fff">Thiran</b> stands for innate skill and engineering craftsmanship. Our <b style="color:#fff">360° approach</b> unites product design, full-stack web &amp; mobile apps, IoT hardware integration, and enterprise AI under one roof.</p>
+<p class="m">Backed by 48+ engineers and 60+ successful deliveries across Gobichettipalayam, Chennai, and Bengaluru, we help businesses scale with confidence.</p></div>
+<div class="ceo rv"><q>At Thiran, our vision is to empower innovation through intelligence — creating tech that doesn’t just work, but inspires.</q><div class="who"><div class="av">MG</div><div><b>Maanickavasagar G</b><small>Chief Executive Officer &amp; Founder</small></div></div></div></div>
+<div class="two rv"><div><h3>Our Story</h3><p><b>About Thiran:</b> The name ‘Thiran’ symbolizes talent and ability—qualities that define our engineering team.</p><p><b>360 Approach:</b> Represents our all-encompassing approach to development—considering every architectural and UX angle.</p><p><b>Artificial Intelligence:</b> Reflects our commitment to creating forward-thinking, transformative digital experiences.</p></div>
+<div><h3>Our Values</h3><p><b>Our Vision:</b> To become a global leader in intelligent digital transformation and enterprise SaaS innovation.</p><p><b>Our Mission:</b> To craft future-ready experiences by blending creativity, clean engineering, and AI strategy.</p><p><b>Innovation:</b> We constantly push boundaries, harnessing emerging cloud and AI technologies for measurable ROI.</p></div></div></div></section>
+
+<section id="services"><div class="w"><div class="rv"><span class="eyebrow">Capabilities &amp; Stack</span><h2>Comprehensive <em>Technology Solutions</em></h2><p class="lead">End-to-end engineering services tailored to accelerate digital transformation across web, mobile, IoT, and AI.</p></div>
+<div class="sg rv"><div class="sl" id="sl"></div><div class="sd" id="sd"></div></div></div></section>
+
+<section class="prod" id="products"><div class="w"><div class="ph rv"><div><span class="eyebrow">SaaS &amp; AI Products</span><h2>Ready-to-Deploy <em>Enterprise Platforms</em></h2><p class="lead">Battle-tested proprietary SaaS, EdTech, IoT, and AI suites built for rapid organizational rollout.</p></div></div>
+<div class="fl rv" id="fl" style="margin-top:32px"></div><div class="pg" id="pg"></div></div></section>
+
+<section><div class="w wg"><div class="rv"><span class="eyebrow">Why Choose Us</span><h2>The <em>Thiran360AI</em> Advantage</h2><p class="lead">Discover what sets us apart in the world of enterprise technology solutions.</p></div>
+<div class="wl rv"><div><span class="n">01</span><h3>Innovation First</h3><p>We stay ahead of technology trends, implementing cutting-edge AI &amp; cloud solutions that give your business a competitive edge.</p></div>
+<div><span class="n">02</span><h3>Client-Centric Approach</h3><p>Your success is our priority. We work closely with you to understand your goals and deliver solutions that exceed expectations.</p></div>
+<div><span class="n">03</span><h3>Rapid Execution</h3><p>Agile sprints, automated CI/CD pipelines, and modular architectures ensure fast MVP launches without compromising stability.</p></div>
+<div><span class="n">04</span><h3>Quality Assurance</h3><p>Rigorous security audits, automated testing, and enterprise SLA monitoring guarantee rock-solid production reliability.</p></div></div></div></section>
+
+<section class="partners"><div class="w rv"><span class="eyebrow">Partnerships</span><h2>Trusted <em>Global Technology Partners</em></h2><p class="lead" style="margin-inline:auto">Collaborating with industry leaders to deliver cloud &amp; enterprise excellence.</p>
+<div class="big"><div><b>ORACLE</b><small>Gold Level Partner</small></div><div><b>{ CodingBoss }</b><small>Tech Partner</small></div><div><b>AWS</b><small>Advanced Partner</small></div><div><b>AZURE</b><small>Cloud Provider</small></div></div>
+<div class="cl"><p>TRUSTED BY INDUSTRY PARTNERS &amp; CLIENTS</p><div><span>MSR Enterprises</span><span>Kovais Beauty</span><span>Shine Solutions</span><span>Kaykar Logistics</span><span>Spoken Hindi Academy</span><span>Coding Boss</span><span>Ruby Wellness</span><span>Texi Mobility</span></div></div></div></section>
+
+<section><div class="w"><div class="rv"><span class="eyebrow">Testimonials</span><h2>Trusted by <em>Professionals</em></h2><p class="lead">See what our clients say about working with us.</p></div>
+<div class="tg rv"><div class="feat" id="tf"></div><div class="tl" id="tl"></div></div></div></section>
+
+<section class="faq" id="faq"><div class="w fw"><div class="hd rv"><span class="eyebrow">FAQ</span><h2>Frequently Asked <em>Questions</em></h2><p class="lead">Find answers to common questions about our services and engineering workflow.</p></div><div class="rv" id="fq"></div></div></section>
+
+<section id="contact"><div class="w"><div class="rv" style="text-align:center"><span class="eyebrow">Branches &amp; Contact</span><h2>Let’s Build Something <em>Amazing Together</em></h2><p class="lead" style="margin-inline:auto">Ready to transform your ideas into reality? Send an inquiry or visit our regional engineering hubs.</p></div>
+<div class="cg rv"><form class="form" id="fm"><h3>Send an Inquiry</h3><p class="sub">Tell us about your project or product demo requirement.</p>
+<input required placeholder="Full Name *"><div class="r2"><input required type="email" placeholder="Email Address *"><input placeholder="Phone Number"></div>
+<select id="sv"><option>Service: Web Development</option><option>Service: Mobile Apps</option><option>Service: IoT Solutions</option><option>Service: Backend &amp; DevOps</option><option>Service: Digital Marketing</option><option>Service: AI Automation</option></select>
+<textarea placeholder="Project details, timeline, or questions..."></textarea><button class="btn p" style="justify-content:center">Submit Inquiry <span class="ar">→</span></button><div class="ok" id="ok"></div></form>
+<div class="br"><h3>Our Branches</h3><p style="color:var(--mute)">Select a branch to view our office location:</p><div class="tabs" id="tb"></div><div class="addr" id="ad"></div><div class="map" id="mp"></div></div></div></div></section>
+<footer><div class="w"><span>© 2026 Thiran360AI. All rights reserved.</span><span>Gobichettipalayam · Chennai · Bengaluru</span></div></footer>
+
+<div class="ai"><div class="ap" id="ap"><p>Hi! I’m the Thiran360AI helper. What would you like to know?</p><button data-q="Services">What services do you offer?</button><button data-q="Pricing">Show product pricing</button><button data-q="Contact">I want to talk to the team</button></div><button id="ab">● AI Helper</button></div>
+<script>
+const $=s=>document.querySelector(s),H=(e,h)=>e.innerHTML=h;
+const est={"Web App":["4 – 6 Weeks","₹1.2L – ₹2.8L","4 Specialists (UI/UX, React, Node, QA)",["React 19","Next.js","PostgreSQL","AWS Cloud"]],"Mobile App":["6 – 10 Weeks","₹2.5L – ₹6L","4 Specialists (UI/UX, Mobile, Node, QA)",["React Native","Flutter","Firebase","AWS Cloud"]],"IoT System":["8 – 14 Weeks","₹3L – ₹8L","4 Specialists (Embedded, Cloud, Node, QA)",["ESP32","MQTT","Node.js","AWS IoT"]],"AI Bot":["3 – 5 Weeks","₹1L – ₹3L","3 Specialists (AI, Node, QA)",["LLM","RAG","WhatsApp API","Python"]]};
+function setE(k){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));const e=est[k];$('#et').textContent=e[0];$('#ei').textContent=e[1];$('#es').textContent=e[2];H($('#ec'),e[3].map(x=>`<i>${x}</i>`).join(''));H($('#eb'),`Lock This ${k} Estimate <span class="ar">→</span>`)}
+H($('#seg'),Object.keys(est).map(k=>`<button data-k="${k}">${k}</button>`).join(''));$('#seg').onclick=e=>e.target.dataset.k&&setE(e.target.dataset.k);setE("Web App");
+const sv=[["Web Development","Full-Stack Web","Full-Stack Web","High-performance SaaS dashboards, corporate portals, and scalable e-commerce architectures built for speed and conversion.",["Responsive React / Next.js UI","Role-Based Auth & Admin Portal","SEO & Core Web Vitals Optimization","Automated Cloud CI/CD"],["React","Next.js","TypeScript","Node.js","PostgreSQL"]],
+["Mobile Apps","Android & iOS","Cross-Platform","Cross-platform mobile applications with native-grade performance and smooth user experience.",["Android & iOS from one codebase","Offline-ready architecture","Push notifications","Store publishing support"],["React Native","Flutter","Firebase","REST APIs"]],
+["IoT Solutions","Smart Hardware + Cloud","Hardware + Cloud","Connected devices, telemetry pipelines, and real-time monitoring dashboards.",["Device firmware integration","Live telemetry dashboards","Remote control & alerts","Secure cloud sync"],["ESP32","MQTT","Node.js","AWS IoT"]],
+["Backend & DevOps","Cloud Infrastructure","Cloud Infrastructure","Secure, scalable backends with automated pipelines and monitoring.",["Scalable API design","Automated CI/CD","Cloud deployment","SLA monitoring"],["Node.js","PostgreSQL","Docker","AWS"]],
+["Digital Marketing","Growth & Performance","Growth","Performance-driven campaigns and SEO that turn visitors into customers.",["SEO & content strategy","Paid campaigns","Analytics & reporting","Conversion optimization"],["Google Ads","Analytics","Meta Ads","SEO"]],
+["AI Automation","Enterprise Intelligence","Enterprise AI","Enterprise AI agents and workflow automation trained on your own knowledge.",["RAG-trained knowledge bots","WhatsApp automation","CRM auto-sync","Human handoff"],["LLMs","RAG","Python","WhatsApp API"]]];
+function setS(i){const s=sv[i];document.querySelectorAll('#sl button').forEach((b,j)=>b.classList.toggle('on',i==j));H($('#sd'),`<div class="fade"><span class="pill">${s[2]}</span><h3>${s[0]}</h3><p>${s[3]}</p><h4>KEY DELIVERABLES</h4><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul><h4>TECHNOLOGY STACK</h4><div class="st">${s[5].map(x=>`<i>${x}</i>`).join('')}</div><a class="btn p" href="#contact" data-s="${s[0]}">Start ${s[0]} Project <span class="ar">→</span></a></div>`)}
+H($('#sl'),sv.map((s,i)=>`<button data-i="${i}"><span>${s[0]}<small>${s[1]}</small></span><span>→</span></button>`).join(''));$('#sl').onclick=e=>{const b=e.target.closest('button');b&&setS(b.dataset.i)};setS(0);
+$('#sd').onclick=e=>{const a=e.target.closest('a[data-s]');if(a)$('#sv').value="Service: "+a.dataset.s};
+const pr=[["EdTech","SkillPulse LMS","AI-Proctored Coding Labs & Campus Placement Suite","Empower institutions and academies with auto-graded coding tests, live batches, and student readiness scores.",["In-Browser IDE","AI Proctoring","Placement Analytics"],"₹7,999"],["AI Suite","ThiranDesk AI Copilot","Omnichannel Support & WhatsApp Automation Engine","Resolve 75% of customer queries automatically using RAG-trained enterprise knowledge bots across web and WhatsApp.",["Multi-Language NLP","CRM Auto-Sync","Human Handoff"],"₹9,499"],["SaaS ERP","FleetPulse ERP","End-to-End Logistics, Billing & Inventory Cloud","Streamline dispatch, GST e-invoicing, warehouse stock, and vendor settlements in a unified real-time dashboard.",["GST E-Invoicing","Route Optimization","Role-Based Audit"],"₹11,999"]];
+let pf="All";const cats=["All","AI Suite","SaaS ERP","IoT Cloud","EdTech"];
+function rp(){H($('#fl'),cats.map(c=>`<button class="${c==pf?'on':''}" data-c="${c}">${c}</button>`).join(''));const l=pr.filter(p=>pf=="All"||p[0]==pf);H($('#pg'),l.length?l.map(p=>`<div class="pc fade"><span class="pill">${p[0]}</span><h3>${p[1]}</h3><div class="t">${p[2]}</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr"><b>${p[5]}<small> / mo</small></b><a class="btn p" href="#contact" data-s="${p[1]}">Request Demo</a></div></div>`).join(''):'<p class="empty">No products in this category yet.</p>')}
+$('#fl').onclick=e=>{if(e.target.dataset.c){pf=e.target.dataset.c;rp()}};rp();
+$('#pg').onclick=e=>{const a=e.target.closest('a[data-s]');if(a){const t=$('#fm textarea');t.value="Demo request: "+a.dataset.s}};
+const ts=[["S. Prakash","CTO, Shine","Their approach was practical and business-focused, helping us achieve measurable results."],["A. Nandhini","Founder, Texi","A reliable partner who delivered high-quality work while respecting timelines."],["R. Mahesh","Operations Manager, MSR","The team demonstrated a strong understanding of our requirements and delivered with precision and professionalism."],["L. Priya","Startup Founder","High-quality execution with transparency and clear communication throughout."],["V. Suresh","Project Manager","Consistent delivery and excellent coordination made the collaboration smooth and effective."],["P. Kavitha","Business Head","Their post-delivery support and attention to detail were highly appreciated."]];
+function st(i){const t=ts[i];H($('#tf'),`<div class="fade"><q>${t[2]}</q><div class="by"><b>${t[0]}</b><small>${t[1]}</small></div></div>`);document.querySelectorAll('#tl>div').forEach((d,j)=>d.classList.toggle('on',i==j))}
+H($('#tl'),ts.map((t,i)=>`<div data-i="${i}"><b>${t[0]}</b><small>${t[1]}</small></div>`).join(''));$('#tl').onclick=e=>{const d=e.target.closest('[data-i]');if(d){st(+d.dataset.i);clearInterval(ti)}};st(0);let n=0;const ti=setInterval(()=>st(n=(n+1)%ts.length),6000);
+const fq=[["What core technology services does Thiran360AI provide?","We provide full-stack web development, mobile apps, IoT solutions, backend and DevOps, digital marketing, and AI automation."],["How fast can we launch an MVP or SaaS product?","Typical web MVPs launch in 4–6 weeks using agile sprints and automated CI/CD pipelines."],["Do you offer post-launch maintenance and SLA support?","Yes. We provide enterprise SLA monitoring and ongoing post-delivery support."],["What technologies do you specialize in?","React, Next.js, TypeScript, Node.js, PostgreSQL, and cloud platforms including AWS and Azure."],["How do you ensure project quality?","Through rigorous security audits, automated testing, and enterprise SLA monitoring."],["Can we schedule an in-person consultation at your branches?","Absolutely! You can meet our teams in Gobichettipalayam, Chennai, or Bengaluru, or book a live virtual architecture session."]];
+H($('#fq'),fq.map((f,i)=>`<div class="q ${i==5?'o':''}"><button>${f[0]}<span>+</span></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join(''));$('#fq').onclick=e=>{const q=e.target.closest('.q');q&&q.classList.toggle('o')};
+const bh=[["Gobichettipalayam","GLOBAL HEADQUARTERS","Gobichettipalayam, Erode District, Tamil Nadu 638452"],["Chennai","REGIONAL HUB","Chennai, Tamil Nadu"],["Bengaluru","REGIONAL HUB","Bengaluru, Karnataka"]];
+function sb(i){const b=bh[i],q=encodeURIComponent(b[2]);document.querySelectorAll('#tb button').forEach((x,j)=>x.classList.toggle('on',i==j));H($('#ad'),`<small>${b[1]}</small><p>${b[2]}</p>`);H($('#mp'),`<svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of ${b[0]}"><rect width="600" height="290" fill="#0a1222"/><g stroke="#16253f" stroke-width="1">${[...Array(13)].map((_,k)=>`<path d="M${k*50} 0V290"/>`).join('')}${[...Array(7)].map((_,k)=>`<path d="M0 ${k*50}H600"/>`).join('')}</g><path d="M0 200C140 180 220 230 330 170S500 90 600 120" stroke="#1f3a63" stroke-width="7" fill="none"/><path d="M120 0C150 90 260 120 290 290" stroke="#1a3050" stroke-width="5" fill="none"/><path d="M420 0C400 80 470 160 520 290" stroke="#1a3050" stroke-width="4" fill="none"/><circle cx="300" cy="140" r="46" fill="rgba(53,198,244,.08)"/><circle cx="300" cy="140" r="22" fill="rgba(53,198,244,.14)"/><path d="M300 168c-14-18-20-28-20-38a20 20 0 0140 0c0 10-6 20-20 38z" fill="#35c6f4"/><circle cx="300" cy="130" r="7" fill="#070b14"/><text x="300" y="196" fill="#cfd8ea" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">${b[0]}</text></svg><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Maps ↗</a>`)}
+H($('#tb'),bh.map((b,i)=>`<button data-i="${i}">📍 ${b[0]}</button>`).join(''));$('#tb').onclick=e=>{if(e.target.dataset.i)sb(+e.target.dataset.i)};sb(0);
+$('#fm').onsubmit=e=>{e.preventDefault();$('#ok').textContent="Thank you! Your inquiry has been received. Our team will contact you shortly.";e.target.reset()};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+$('#ab').onclick=()=>$('#ap').classList.toggle('o');$('#ap').onclick=e=>{if(e.target.dataset.q){$('#ap').classList.remove('o');location.hash=e.target.dataset.q=="Services"?"#services":e.target.dataset.q=="Pricing"?"#products":"#contact"}};
+</script></body></html>

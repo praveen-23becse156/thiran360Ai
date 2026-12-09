@@ -2,26 +2,30 @@ import { useEffect, useState } from 'react';
 import './Navbar.css';
 
 const LINKS = [
-  { label: 'Home', id: 'home', tab: 'services' },
-  { label: 'Services', id: 'services' },
-  { label: 'Products', id: 'products' },
-  { label: 'About', id: 'about' },
-  { label: 'Contact', id: 'contact' }
+  { id: 'home', label: 'Home' },
+  { id: 'services', label: 'Services' },
+  { id: 'products', label: 'Products' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' }
 ];
 
-export default function Navbar({ logoSrc = '/Thiran360Ai.png', activeId = 'home', onNavigate }) {
+const NAV_OFFSET = 100;
+
+export default function Navbar({ logoSrc, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(activeId);
+  const [active, setActive] = useState('home');
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
       let current = 'home';
-      LINKS.forEach(({ id }) => {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top < 140) current = id;
-      });
+      for (const link of LINKS) {
+        const element = document.getElementById(link.id);
+        if (element && element.getBoundingClientRect().top - NAV_OFFSET <= 0) {
+          current = link.id;
+        }
+      }
       setActive(current);
     };
 
@@ -30,54 +34,106 @@ export default function Navbar({ logoSrc = '/Thiran360Ai.png', activeId = 'home'
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const goTo = (event, id, tab = id) => {
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const go = (event, id) => {
     event.preventDefault();
     setOpen(false);
     setActive(id);
 
     if (onNavigate) {
-      onNavigate(id, tab);
+      onNavigate(id, id === 'home' ? 'services' : id);
       return;
     }
 
     const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (element) {
+      const top = element.getBoundingClientRect().top + window.scrollY - NAV_OFFSET + 20;
+      window.scrollTo({ top: id === 'home' ? 0 : top, behavior: 'smooth' });
+    } else if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
-    <header className={`t360-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="t360-nav">
-        <a className="t360-brand" href="#home" onClick={(event) => goTo(event, 'home', 'services')}>
-          <img src={logoSrc} alt="Thiran360AI logo" />
-          <span className="t360-brand-text">THIRAN360AI</span>
+    <header className={`t360-header ${scrolled ? 't360-scrolled' : ''}`}>
+      <div className="t360-bar">
+        <a href="#home" className="t360-brand" onClick={(event) => go(event, 'home')}>
+          {logoSrc && <img src={logoSrc} alt="Thiran360AI logo" className="t360-logo" />}
+          <span className="t360-name">THIRAN360AI</span>
         </a>
 
-        <nav className={`t360-links ${open ? 'is-open' : ''}`} aria-label="Primary">
-          {LINKS.map(({ label, id, tab }) => (
+        <nav className="t360-pill" aria-label="Main navigation">
+          {LINKS.map((link) => (
             <a
-              key={id}
-              href={`#${id}`}
-              className={active === id ? 'is-active' : ''}
-              onClick={(event) => goTo(event, id, tab || id)}
+              key={link.id}
+              href={`#${link.id}`}
+              className={`t360-link ${active === link.id ? 't360-active' : ''}`}
+              onClick={(event) => go(event, link.id)}
             >
-              {label}
+              {link.label}
             </a>
           ))}
         </nav>
 
-        <a className="t360-quote" href="#contact" onClick={(event) => goTo(event, 'contact')}>
-          Get Quote <span className="t360-arrow">→</span>
+        <a href="#contact" className="t360-cta" onClick={(event) => go(event, 'contact')}>
+          <span>Get Quote</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </a>
 
         <button
           type="button"
-          className="t360-burger"
+          className={`t360-burger ${open ? 't360-burger-open' : ''}`}
+          onClick={() => setOpen((isOpen) => !isOpen)}
           aria-label="Toggle menu"
           aria-expanded={open}
-          onClick={() => setOpen((isOpen) => !isOpen)}
         >
-          {open ? '✕' : '☰'}
+          <span />
+          <span />
+          <span />
         </button>
+      </div>
+
+      <div className={`t360-mobile ${open ? 't360-mobile-open' : ''}`}>
+        {LINKS.map((link) => (
+          <a
+            key={link.id}
+            href={`#${link.id}`}
+            className={`t360-mlink ${active === link.id ? 't360-active' : ''}`}
+            onClick={(event) => go(event, link.id)}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          className="t360-cta t360-cta-mobile"
+          onClick={(event) => go(event, 'contact')}
+        >
+          <span>Get Quote</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </a>
       </div>
     </header>
   );

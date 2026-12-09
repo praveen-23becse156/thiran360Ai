@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Hero from './Hero';
-import Navbar from './Navbar';
+import Navbar from '../components/Navbar';
 
 // 4 Rich Dark-Blue Layout Modes
 const DARK_BLUE_MODES = {

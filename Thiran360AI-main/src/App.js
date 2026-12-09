@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Hero from './screens/Hero';
-import Navbar from './screens/Navbar';
+import Navbar from './components/Navbar';
 
 // 4 Rich Dark-Blue Layout Modes
 const DARK_BLUE_MODES = {
@@ -87,7 +87,7 @@ const DARK_BLUE_MODES = {
 };
 
 // Navbar config
-const LOGO_SRC = '/Thiran360.png'; // <- your gradient THIRAN360AI logo in /public (change the file name if different)
+const LOGO_SRC = '/Thiran360Ai.png';
 
 export default function App() {
   const [layoutMode, setLayoutMode] = useState('splitShowcase');

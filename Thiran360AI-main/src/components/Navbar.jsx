@@ -4,8 +4,8 @@ import './Navbar.css';
 const LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'services', label: 'Services' },
-  { id: 'products', label: 'Products' },
   { id: 'about', label: 'About' },
+  { id: 'clients', label: 'Clients' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -47,7 +47,7 @@ export default function Navbar({ logoSrc, onNavigate }) {
     setActive(id);
 
     if (onNavigate) {
-      onNavigate(id, id === 'home' ? 'services' : id);
+      onNavigate(id, id === 'home' ? 'services' : id === 'clients' ? 'about' : id);
       return;
     }
 

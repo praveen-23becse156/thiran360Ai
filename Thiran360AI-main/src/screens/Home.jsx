@@ -720,7 +720,7 @@ export default function App() {
         </div>
 
         {/* Clients Grid */}
-        <div style={{ marginBottom: '56px' }}>
+        <div id="clients" style={{ marginBottom: '56px' }}>
           <div style={{ fontSize: '0.82rem', fontWeight: 800, color: c.accent, textTransform: 'uppercase', letterSpacing: '0.8px', textAlign: 'center', marginBottom: '20px' }}>
             Trusted By Industry Partners & Clients
           </div>

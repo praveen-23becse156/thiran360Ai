@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Thiran360AI website",
+			"type": "shell",
+			"command": "npm --prefix C:\\Users\\mprav\\OneDrive\\Desktop\\Documents\\Thiran360AI-main\\Thiran360AI-main start",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

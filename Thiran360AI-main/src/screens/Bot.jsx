@@ -6,7 +6,7 @@ const ChatBot = () => {
   const [messages, setMessages] = useState([
     {
       type: 'bot',
-      text: "👋 Hello! I'm the Thiran360AI assistant. How can I help you today? You can ask me about our services, products, company info, or anything else!"
+      text: "Hello! I'm the Thiran360AI assistant. Ask me about our services, company, clients, partnerships, or branches."
     }
   ]);
   const [input, setInput] = useState('');
@@ -91,6 +91,7 @@ const ChatBot = () => {
       "Shine",
       "Kaykar",
       "Spoken Hindi Academy",
+      "Sithi",
       "Coding Boss",
       "Ruby Wellness"
     ],
@@ -110,8 +111,7 @@ const ChatBot = () => {
     ],
     contact: {
       branches: ["Gobichettipalayam", "Gobi Arts & Science", "Chennai", "Bengaluru"],
-      email: "contact@thiran360ai.com",
-      phone: "+91 XXXXXXXXXX"
+      email: "contact@thiran360ai.com"
     }
   };
 
@@ -119,7 +119,7 @@ const ChatBot = () => {
   const getResponse = (userInput) => {
     const normalized = userInput.toLowerCase();
 
-    if (normalized.includes('hello') || normalized.includes('hi') || normalized.includes('hey')) {
+    if (/\b(hello|hi|hey)\b/.test(normalized)) {
       return "Hello! 👋 How can I assist you today?";
     }
 
@@ -139,7 +139,7 @@ const ChatBot = () => {
     }
 
     if (normalized.includes('product') || normalized.includes('solution') || normalized.includes('app')) {
-      return `**Our Products & Solutions:**\n\n**IoT Solutions:**\n${knowledgeBase.products.iot.map(p => `• ${p}`).join('\n')}\n\n**Web Applications:**\n${knowledgeBase.products.webApps.map(p => `• ${p}`).join('\n')}\n\n**Mobile Apps:**\n${knowledgeBase.products.mobileApps.map(p => `• ${p}`).join('\n')}`;
+      return "We create custom digital products and solutions, including responsive web applications, cross-platform mobile apps, IoT systems, and backend platforms. Tell me what you are looking to build, or contact us to discuss your requirements.";
     }
 
     if (normalized.includes('client') || normalized.includes('customer') || normalized.includes('who uses')) {
@@ -159,7 +159,7 @@ const ChatBot = () => {
     }
 
     if (normalized.includes('contact') || normalized.includes('location') || normalized.includes('branch')) {
-      return `**Contact Information:**\n\n**Branches:**\n${knowledgeBase.contact.branches.map(b => `• ${b}`).join('\n')}\n\n**Email:** ${knowledgeBase.contact.email}\n**Phone:** ${knowledgeBase.contact.phone}\n\nVisit our contact section for more details!`;
+      return `Contact us at ${knowledgeBase.contact.email}.\n\nOur branches are in:\n${knowledgeBase.contact.branches.map(b => `• ${b}`).join('\n')}\n\nVisit the contact section for branch locations.`;
     }
 
     if (normalized.includes('price') || normalized.includes('cost') || normalized.includes('rate')) {
@@ -170,14 +170,7 @@ const ChatBot = () => {
       return "I can help you with:\n• Company information\n• Our services\n• Products & solutions\n• Client portfolio\n• Statistics & achievements\n• Partnership details\n• Internship programs\n• Contact information\n\nJust ask me anything!";
     }
 
-    const responses = [
-      "I'm not sure I understand. Could you rephrase your question?",
-      "That's an interesting question! Can you ask about our services, products, or company?",
-      "I specialize in answering questions about Thiran360AI. Try asking about our services, products, or company information.",
-      "Feel free to ask me about our web development services, IoT solutions, mobile apps, or any other aspect of Thiran360AI!"
-    ];
-
-    return responses[Math.floor(Math.random() * responses.length)];
+    return "I can help with information about Thiran360AI, our services, clients, technology partners, and branch locations. Could you rephrase your question or ask about one of those topics?";
   };
 
   const sendMessage = (overrideText) => {
@@ -696,7 +689,7 @@ const ChatBot = () => {
           <div className="chatbot-header">
             <div>
               <h3>Thiran360AI Assistant</h3>
-              <small>Ask me anything about our services</small>
+              <small>Ask about our services and company</small>
             </div>
             <button
               type="button"
@@ -712,7 +705,7 @@ const ChatBot = () => {
             {messages.map((message, index) => (
               <div key={index} className={`message ${message.type}`}>
                 <div className="message-content">
-                  {message.text}
+                  {message.text.replace(/\*\*/g, '')}
                 </div>
               </div>
             ))}
@@ -748,9 +741,9 @@ const ChatBot = () => {
               <button
                 type="button"
                 className="quick-btn"
-                onClick={() => setInput("What products do you have?")}
+                onClick={() => setInput("What technology solutions do you offer?")}
               >
-                Products
+                Solutions
               </button>
               <button
                 type="button"
